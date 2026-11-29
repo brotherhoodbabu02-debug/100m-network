@@ -12,7 +12,8 @@
 <title>100m Network</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -2487,13 +2488,27 @@ body.light-mode .ach-card{background:#EFECE3;border-color:rgba(46,58,47,0.14)}
 .settings-action-list button{width:100%!important;margin:0!important}
 #netStatusBanner{position:fixed;top:0;left:0;right:0;z-index:100001;padding:7px 14px;background:#2E3A2F;color:#F8F6EE;font-size:12px;font-weight:700;text-align:center;border-bottom:2px solid #C96F4F;transform:translateY(-100%);transition:transform .22s ease}
 #netStatusBanner.show{transform:translateY(0)}
+
+/* === ANDROID MOBILE 60FPS SMOOTHNESS & FAST BOOT === */
+section.page:not(.active){content-visibility:auto}
+@media (max-width:768px){
+ header,.bottom-nav,.card,.tile,.home-greet-bar,.bento-tile,.live-hour-card{
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ }
+ header{background:rgba(248,246,238,0.97)!important}
+ body:not(.light-mode) header{background:rgba(20,25,21,0.97)!important}
+ .bottom-nav{background:rgba(255,255,255,0.98)!important}
+ body:not(.light-mode) .bottom-nav{background:rgba(24,31,25,0.98)!important}
+}
 </style>
 <script type="text/javascript">
-(function(c,l,a,r,i,t,y){
- c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
- t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
- y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-})(window, document, "clarity", "script", "zk1ww60x1b");
+window.addEventListener("load",function(){setTimeout(function(){
+ (function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+ })(window, document, "clarity", "script", "zk1ww60x1b");
+},1800);});
 </script>
 </head>
 <body>
@@ -7139,8 +7154,8 @@ function dismissIntroSplash(){
  setTimeout(()=>{if(el.parentNode)el.remove()},600);
 }
 try{if(/^https?:/i.test(window.location.protocol)&&/[?&]utm_/i.test(window.location.search)){window.history.replaceState({},document.title,window.location.pathname+window.location.hash);}}catch(e){}
-window.addEventListener("load",()=>setTimeout(dismissIntroSplash,2450));
-setTimeout(dismissIntroSplash,3200);
+window.addEventListener("DOMContentLoaded",()=>setTimeout(dismissIntroSplash,420));
+setTimeout(dismissIntroSplash,900);
 
 if("serviceWorker" in navigator&&/^https?:/i.test(window.location.protocol)){window.addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{});});}
 
