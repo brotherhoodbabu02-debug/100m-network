@@ -2567,6 +2567,12 @@ body:not(.light-mode) .gw-modal-opt{background:#0f172a;color:#f8fafc;border-colo
 .gw-reveal-slot .big-em{font-size:48px;line-height:1.1;display:block}
 .gw-reveal-slot strong{display:block;margin-top:6px;font-size:13px;color:#0f172a}
 .gw-my-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--elevated,rgba(127,127,127,0.12));border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--text)}
+
+/* [SAFETY UPDATE] 18+ Age & Terms confirmation checkbox */
+.age-consent-row{display:flex;align-items:flex-start;gap:9px;margin:10px 0 4px;padding:9px 11px;border-radius:12px;background:var(--elevated,rgba(127,127,127,0.08));border:1px solid var(--line,rgba(46,58,47,0.14));font-size:12.5px;line-height:1.4;color:var(--text);cursor:pointer;text-align:left}
+body.light-mode .age-consent-row{background:#EFECE3;border-color:rgba(46,58,47,0.15);color:#2E3A2F}
+.age-consent-row input[type="checkbox"]{width:18px;height:18px;margin:1px 0 0;flex-shrink:0;accent-color:#C96F4F;cursor:pointer}
+.age-consent-row a{color:#C96F4F;font-weight:700;text-decoration:underline;cursor:pointer}
 </style>
 <script type="text/javascript">
 window.addEventListener("load",function(){setTimeout(function(){
@@ -2700,6 +2706,11 @@ window.addEventListener("load",function(){setTimeout(function(){
      </div>
      <div id="passwordStrengthLabel" class="strength-label">Use 6+ characters for a stronger password</div>
     </div>
+    <!-- [SAFETY UPDATE] 18+ Age & Terms confirmation checkbox -->
+    <label id="ageConsentWrap" class="age-consent-row" for="ageConsentCheck">
+     <input type="checkbox" id="ageConsentCheck">
+     <span>I confirm I am <strong>18+</strong> and agree to <a href="javascript:void(0)" onclick="event.preventDefault();openInfoModal('terms')">Terms</a> &amp; <a href="javascript:void(0)" onclick="event.preventDefault();openInfoModal('privacy')">Privacy</a>.</span>
+    </label>
     <button class="primary" id="authButton" onclick="handleAuth()">Create Account</button>
     <div class="auth-divider"><span>OR</span></div>
     <button type="button" class="google-btn" id="googleAuthBtn" onclick="handleGoogleAuth()">
@@ -3293,6 +3304,7 @@ function toggleAuth(){
  document.getElementById("forgotRow").style.display=isLogin?"block":"none";
  const note=document.getElementById("usernameNote");if(note)note.style.display=isLogin?"none":"block";
  const sw=document.getElementById("passwordStrengthWrap");if(sw)sw.style.display=isLogin?"none":"block";
+ const ac=document.getElementById("ageConsentWrap");if(ac)ac.style.display=isLogin?"none":"flex";
  document.getElementById("authMessage").textContent="";
 }
 function togglePasswordVisibility(){
@@ -3667,6 +3679,8 @@ async function handleAuth(){
  if(!email||!password){showMessage("Please enter your email and password.");return}
  if(password.length<6){showMessage("Password must have at least 6 characters.");return}
  if(!isLogin&&!name){showMessage("Please enter a username.");return}
+ // [SAFETY UPDATE] Require 18+ & Terms confirmation before sign-up
+ if(!isLogin&&!document.getElementById("ageConsentCheck")?.checked){showMessage("Please confirm you are 18+ and agree to Terms & Privacy to sign up.");return}
  const b=document.getElementById("authButton");b.disabled=true;b.textContent="Please wait...";
  try{
   if(isLogin){await auth.signInWithEmailAndPassword(email,password)}
@@ -4497,15 +4511,29 @@ async function joinNearbyRoom(){
  }catch(e){const s=document.getElementById("nearbyRoomStatus");if(s)s.textContent="Could not join chat: "+e.message}
 }
 let lastMsgSentAt=0;
+// [SAFETY UPDATE] Client-side rate limiter: max 1 message/sec & max 20 messages/minute
+let msgSentWindow=[];
 function checkMessageCooldown(statusId){
  const now=Date.now();
+ const el=document.getElementById(statusId);
  if(now-lastMsgSentAt<1000){
-  const el=document.getElementById(statusId);
-  if(el)el.textContent="Slow down a bit before sending another message.";
+  if(el)el.textContent="⏱️ Slow down a bit — max 1 message per second.";
+  return false;
+ }
+ msgSentWindow=msgSentWindow.filter(t=>now-t<60000);
+ if(msgSentWindow.length>=20){
+  const waitSec=Math.max(1,Math.ceil((60000-(now-msgSentWindow[0]))/1000));
+  if(el)el.textContent="⏱️ Rate limit reached (20 messages/min). Please wait "+waitSec+"s.";
   return false;
  }
  lastMsgSentAt=now;
+ msgSentWindow.push(now);
  return true;
+}
+// [SAFETY UPDATE] Abusive word filter for Global Chat & 24h Drop Notes
+const BLOCKED_WORDS_RE=/\b(fuck|fucking|fucker|shit|bitch|asshole|bastard|dick|pussy|cunt|whore|slut|rape|rapist|nigger|faggot|motherfucker|madarchod|behenchod|bhenchod|chutiya|bhosdike|gaandu|gandu|harami|randi|lanjakodaka|lanja|puka|modda|dengu|dengey|erripuka|kutta|kamina)\b/i;
+function containsBlockedLanguage(text){
+ return BLOCKED_WORDS_RE.test(String(text||""));
 }
 async function sendNearbyRoomMessage(){
  const input=document.getElementById("nearbyRoomMessageInput"),textValue=input.value.trim();
@@ -4670,8 +4698,12 @@ function handleGlobalTyping(){const gIn=document.getElementById("globalMessageIn
 async function sendGlobalMessage(){
  completeDailyQuest("chat");
  const input=document.getElementById("globalMessageInput"),value=input.value.trim(),button=document.getElementById("globalSendButton"),status=document.getElementById("globalChatStatus");
+ if(containsBlockedLanguage(value)){
+  if(status)status.textContent="🛡️ Please keep Global Chat respectful — abusive words are not allowed.";
+  return;
+ }
  if(guestMode){
-  if(!value)return;
+  if(!value||!checkMessageCooldown("globalChatStatus"))return;
   const msg={id:"dg_"+Date.now(),uid:DEMO_UID,handle:"You",text:value,createdAt:Date.now(),reactions:{}};
   if(globalReplyTarget){msg.replyHandle=globalReplyTarget.handle;msg.replyText=globalReplyTarget.text.slice(0,120);}
   demoGlobalMsgs.push(msg);input.value="";cancelGlobalReply();demoRenderGlobalChat();return;
@@ -5634,6 +5666,13 @@ async function postDropNote(){
  const input=document.getElementById("dropNoteInput"),st=document.getElementById("dropNoteStatus");
  const val=(input&&input.value||"").trim();
  if(!val)return;
+ const _o1=(document.getElementById("pollOpt1")?.value||"").trim(),_o2=(document.getElementById("pollOpt2")?.value||"").trim();
+ // [SAFETY UPDATE] Block abusive words & enforce rate limit in 24h Drop Notes
+ if(containsBlockedLanguage(val)||containsBlockedLanguage(_o1)||containsBlockedLanguage(_o2)){
+  if(st)st.textContent="🛡️ Please keep 24h Drop Notes respectful — abusive words are not allowed.";
+  return;
+ }
+ if(!checkMessageCooldown("dropNoteStatus"))return;
  completeDailyQuest("note");if(typeof unlockAchievement==="function")unlockAchievement("trendsetter");
  const o1El=document.getElementById("pollOpt1"),o2El=document.getElementById("pollOpt2");
  const opt1=(o1El&&o1El.value||"").trim(),opt2=(o2El&&o2El.value||"").trim();
