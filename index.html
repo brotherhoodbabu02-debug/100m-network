@@ -2500,6 +2500,73 @@ section.page:not(.active){content-visibility:auto}
  .bottom-nav{background:rgba(255,255,255,0.98)!important}
  body:not(.light-mode) .bottom-nav{background:rgba(24,31,25,0.98)!important}
 }
+
+/* === FIND MATCH & GUESS THE ANIMAL GAMES === */
+.fm-target-box{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;border-radius:16px;background:var(--elevated,rgba(127,127,127,0.12));border:1.5px solid #C96F4F;margin:6px 0 10px}
+body.light-mode .fm-target-box{background:#EFECE3}
+.fm-target-ico{font-size:26px;width:40px;height:40px;border-radius:12px;background:var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
+.fm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.fm-tile{height:64px;border-radius:14px;border:1.5px solid var(--line,rgba(46,58,47,0.16));background:var(--surface);font-size:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;margin:0;padding:0;transition:transform .12s ease,border-color .15s ease,background .15s ease}
+.fm-tile:active{transform:scale(0.93)}
+.fm-tile.hit{background:#16a34a!important;border-color:#16a34a!important;transform:scale(1.04)}
+.fm-tile.miss{background:#dc2626!important;border-color:#dc2626!important}
+
+.ani-stage{text-align:center;padding:18px 12px 14px;border-radius:18px;background:var(--elevated,rgba(127,127,127,0.12));border:1px solid var(--line,rgba(46,58,47,0.15));margin:6px 0 10px}
+body.light-mode .ani-stage{background:#EFECE3}
+.ani-emoji{font-size:74px;line-height:1.1;display:inline-block;transition:filter .35s ease,transform .35s ease;user-select:none}
+.ani-emoji.shadow{filter:brightness(0) contrast(1.4);transform:scale(0.95)}
+body:not(.light-mode) .ani-emoji.shadow{filter:brightness(0) invert(0.85) opacity(0.32)}
+.ani-clue{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--text)}
+.ani-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+.ani-opt-btn{padding:12px 10px;border-radius:14px;border:1.5px solid var(--line,rgba(46,58,47,0.16));background:var(--surface);color:var(--text);font-size:13.5px;font-weight:700;cursor:pointer;margin:0;width:100%;transition:transform .12s ease,background .15s ease,border-color .15s ease}
+.ani-opt-btn:active{transform:scale(0.96)}
+.ani-opt-btn.correct{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}
+.ani-opt-btn.wrong{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}
+
+/* === GUESS THE ANIMAL (VIDEO-STYLE 5x6 TRAY, FLIP TILES, TRAIT POPUP & REVEAL) === */
+.gw-tray{padding:8px;border-radius:18px;background:#d48367;box-shadow:inset 0 2px 8px rgba(0,0,0,0.18);margin:6px 0 8px;transition:background .25s ease}
+.gw-tray.blue{background:#5a9ec9}
+.gw-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.gw-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 2px 3px;border-radius:10px;border:2px solid rgba(255,255,255,0.85);background:#f8fafc;color:#1e293b;cursor:pointer;margin:0;width:100%;min-height:54px;box-shadow:0 2px 4px rgba(0,0,0,0.16);transition:transform .16s ease,background .18s ease,border-color .18s ease}
+.gw-card:active{transform:scale(0.92)}
+.gw-card .gw-em{font-size:23px;line-height:1.05}
+.gw-card .gw-nm{font-size:9px;font-weight:800;margin-top:2px;background:#1e293b;color:#fff;padding:1px 4px;border-radius:5px;max-width:96%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gw-card.selected{border-color:#22c55e!important;box-shadow:0 0 0 3px rgba(34,197,94,0.45)!important;transform:scale(1.04)}
+.gw-card.elim{background:rgba(0,0,0,0.22)!important;border-color:rgba(255,255,255,0.18)!important;box-shadow:inset 0 2px 5px rgba(0,0,0,0.25)!important}
+.gw-card.elim .gw-em,.gw-card.elim .gw-nm{opacity:0;pointer-events:none}
+.gw-card.guess-pick{border-color:#facc15!important;box-shadow:0 0 0 3px rgba(250,204,21,0.55)!important}
+
+.gw-cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
+.gw-cat-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;border-radius:12px;border:1.5px solid var(--line,rgba(46,58,47,0.16));background:#ffffff;color:#1e293b;font-size:10.5px;font-weight:800;cursor:pointer;margin:0;width:100%;box-shadow:0 2px 5px rgba(0,0,0,0.08);text-transform:uppercase}
+body:not(.light-mode) .gw-cat-btn{background:#1e293b;color:#f8fafc;border-color:rgba(255,255,255,0.14)}
+.gw-cat-btn.used{opacity:0.45}
+.gw-cat-btn:active{transform:scale(0.95)}
+.gw-cat-ico{font-size:18px;line-height:1}
+
+.gw-ans-card{padding:10px 12px;border-radius:14px;background:#ffffff;color:#0f172a;border:1.5px solid rgba(15,23,42,0.12);box-shadow:0 4px 12px rgba(0,0,0,0.1);text-align:center;margin:6px 0}
+body:not(.light-mode) .gw-ans-card{background:#1e293b;color:#f8fafc;border-color:rgba(255,255,255,0.14)}
+.gw-ans-q{font-size:13.5px;font-weight:800;margin:0 0 3px}
+.gw-ans-v{font-size:16px;font-weight:900;margin:0}
+.gw-ans-v.yes{color:#16a34a}
+.gw-ans-v.no{color:#dc2626}
+.gw-turn-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.gw-pass-btn{flex:1;padding:11px 14px!important;border-radius:12px!important;font-size:14px!important;font-weight:900!important;letter-spacing:.03em;margin:0!important}
+.gw-guess-ready{background:#16a34a!important;color:#fff!important;border:none!important;box-shadow:0 6px 16px rgba(22,163,74,0.35)!important}
+
+.gw-modal-backdrop{position:fixed;inset:0;z-index:2200;background:rgba(15,23,42,0.58);display:flex;align-items:center;justify-content:center;padding:16px}
+.gw-modal-box{width:100%;max-width:340px;background:#ffffff;color:#0f172a;border-radius:20px;padding:18px 14px 14px;box-shadow:0 18px 44px rgba(0,0,0,0.35);text-align:center;position:relative}
+body:not(.light-mode) .gw-modal-box{background:#1e293b;color:#f8fafc}
+.gw-modal-close{position:absolute;top:-10px;right:-10px;width:32px;height:32px;border-radius:999px;background:#dc2626;color:#fff;border:2px solid #fff;font-size:15px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;margin:0}
+.gw-modal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.gw-modal-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 8px;border-radius:14px;border:1.5px solid rgba(15,23,42,0.12);background:#f1f5f9;color:#0f172a;font-size:12px;font-weight:800;cursor:pointer;margin:0;width:100%}
+body:not(.light-mode) .gw-modal-opt{background:#0f172a;color:#f8fafc;border-color:rgba(255,255,255,0.12)}
+.gw-modal-opt:active{transform:scale(0.95);border-color:#C96F4F}
+.gw-reveal-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.gw-reveal-slot{padding:14px 8px;border-radius:16px;border:3px solid #d48367;background:#fff7ed;text-align:center}
+.gw-reveal-slot.blue{border-color:#5a9ec9;background:#eff6ff}
+.gw-reveal-slot .big-em{font-size:48px;line-height:1.1;display:block}
+.gw-reveal-slot strong{display:block;margin-top:6px;font-size:13px;color:#0f172a}
+.gw-my-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--elevated,rgba(127,127,127,0.12));border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--text)}
 </style>
 <script type="text/javascript">
 window.addEventListener("load",function(){setTimeout(function(){
@@ -3095,7 +3162,7 @@ window.addEventListener("load",function(){setTimeout(function(){
  <button class="primary" id="saveProfileButton" onclick="saveProfile()">Save Changes</button><button class="logout" onclick="closeEditProfile()">Cancel</button><p id="editMessage"></p>
  </div>
 </section>
-<footer class="note">100m Radar uses an on-device anonymous ~100m zone hash only while Radar is ON. Exact GPS coordinates, meter distance, and direction are never stored or shown.</footer>
+<footer class="note">100m Radar uses a temporary daily-salted ~100m zone hash only while Radar is ON (removed immediately when OFF). Exact GPS coordinates, distance, and direction are never stored.</footer>
 </main>
 <nav class="bottom-nav" aria-label="Main navigation">
  <button type="button" class="active" data-page="home" onclick="go('home',this)" aria-label="Home"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><small>Home</small></button>
@@ -4017,7 +4084,8 @@ function stopRadarRoomListener(){
 }
 let myRadarZone=null,myRadarZones=new Set(),radarGeoWatchId=null,radarLastSnapshot=null;
 async function hashGridCoord(gx,gy){
- const raw="100m-zone-v1:"+gx+":"+gy;
+ const day=new Date().toISOString().slice(0,10);
+ const raw="100m-zone-v2:"+day+":"+gx+":"+gy;
  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw));
  const hex=Array.from(new Uint8Array(buf)).slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join("");
  return "z_"+hex;
@@ -4166,7 +4234,11 @@ async function setRadarStatus(isOnline){
    updateRadarStatusUI(false,"Creating anonymous ~100m privacy zone…");
    let usedZone=true;
    try{const z=await requestPrivacyZone();myRadarZone=z.center;myRadarZones=z.neighbors;}
-   catch(geoErr){myRadarZone="z_global";myRadarZones=new Set();usedZone=false;}
+   catch(geoErr){
+    myRadarZone=null;myRadarZones=new Set();usedZone=false;radarIsOn=false;
+    updateRadarStatusUI(false,(geoErr&&geoErr.message?geoErr.message:"Location required for ~100m Radar.")+" Tap Turn ON Radar to retry.");
+    return;
+   }
    await publishRadarPresence();
    if(usedZone)startRadarGeoWatch();
    radarIsOn=true;
@@ -4503,6 +4575,7 @@ async function startGlobalChat(){
  if(!currentUser||guestMode)return;
  stopGlobalChatListeners();
  purgeExpiredMessages("globalChat/messages");
+ armLoadingGuard("globalChatMessages","Loading messages","startGlobalChat","Global Chat is taking longer than expected");
  const uid=currentUser.uid,handle=globalHandle();
  const status=document.getElementById("globalChatStatus");
  if(status)status.textContent="Connecting to shared messages…";
@@ -5175,7 +5248,8 @@ async function startSignalMatch(){
   await myInviteRef.remove().catch(()=>{});
   const myQueueRef=rtdb.ref("globalChat/signalQueue/"+myUid);
   await myQueueRef.onDisconnect().remove();
-  await myQueueRef.set({uid:myUid,handle:myHandle,createdAt:firebase.database.ServerValue.TIMESTAMP});
+  signalSearchStartedAt=Date.now();
+  await myQueueRef.set({uid:myUid,handle:encodeSignalLangHandle(myHandle,selectedSignalLang),createdAt:firebase.database.ServerValue.TIMESTAMP});
 
   // 1. Listen for incoming match invite
   signalInviteRef=myInviteRef;
@@ -5195,17 +5269,22 @@ async function startSignalMatch(){
   signalQueueListener=async snap=>{
    if(signalState!=="searching"||signalMatchingBusy)return;
    const now=Date.now();
-   let waitingCount=0,candidate=null;
+   let waitingCount=0,langCandidate=null,anyCandidate=null;
+   const preferLang=(selectedSignalLang&&selectedSignalLang!=="Any"&&(now-signalSearchStartedAt)<6000);
    snap.forEach(child=>{
     const d=child.val()||{};
     if(!d.uid)return;
     const age=d.createdAt?(now-Number(d.createdAt)):0;
     if(age>180000)return;
     waitingCount++;
-    if(child.key!==myUid&&!blockedUids.has(child.key)&&!candidate){
-     candidate={uid:child.key,handle:String(d.handle||handleFor(child.key))};
-    }
+    if(child.key===myUid||blockedUids.has(child.key))return;
+    if(lastSkippedSignalUid&&child.key===lastSkippedSignalUid&&(now-lastSkippedSignalAt)<15000)return;
+    const parsed=parseSignalLangHandle(d.handle||handleFor(child.key));
+    const entry={uid:child.key,handle:parsed.name,lang:parsed.lang};
+    if(!anyCandidate)anyCandidate=entry;
+    if(selectedSignalLang!=="Any"&&parsed.lang===selectedSignalLang&&!langCandidate)langCandidate=entry;
    });
+   const candidate=langCandidate||(preferLang?null:anyCandidate);
    const st=document.getElementById("signalStatusText");
    if(st&&signalState==="searching")st.textContent=waitingCount<=1?"Scanning globally… waiting for another member.":"Found "+waitingCount+" live signals — connecting…";
    if(!candidate)return;
@@ -5350,6 +5429,7 @@ async function stopSignalMatch(silent=false){
  setSignalUI("idle",silent?"":"Signal session ended.");
 }
 async function nextSignalMatch(){
+ if(signalPartnerUid){lastSkippedSignalUid=signalPartnerUid;lastSkippedSignalAt=Date.now();}
  await stopSignalMatch(true);
  await startSignalMatch();
 }
@@ -5537,6 +5617,8 @@ function initDropNotes(){
  if(guestMode||!rtdb||!currentUser){
   dropNotesCache=loadLocalDropNotes();renderDropNotes();return;
  }
+ purgeExpiredMessages("globalChat/dropNotes");
+ armLoadingGuard("dropNotesList","Loading recent 24h notes","initDropNotes","Could not load 24h notes");
  dropNotesRef=rtdb.ref("globalChat/dropNotes").orderByChild("createdAt").limitToLast(30);
  dropNotesListener=snap=>{
   const arr=[];
@@ -5803,7 +5885,7 @@ function showIncomingCallPopup(callerHandle){
 function acceptIncomingCallPopup(){closeIncomingPopup();go("chats");acceptDirectCall();}
 function declineIncomingCallPopup(){closeIncomingPopup();endDirectCall(false);}
 
-const GAME_NAME_MAP={ludo:"Ludo 15×15",snl:"Snakes & Ladders",dots:"Dots & Boxes",chk:"Checkers 8×8",ttt:"Tic-Tac-Toe",mem:"Memory Flip",wc:"Word Chain"};
+const GAME_NAME_MAP={fmatch:"Find Match",animal:"Guess the Animal",dots:"Dots & Boxes",chk:"Checkers 8×8",ttt:"Tic-Tac-Toe",mem:"Memory Flip",wc:"Word Chain",ludo:"Find Match",snl:"Guess the Animal"};
 function showIncomingGamePopup(fromUid,fromHandle,gameId){
  closeIncomingPopup();playMatchChime();
  pendingGameInvite={fromUid,fromHandle,gameId};
@@ -5846,8 +5928,8 @@ function startRealMpGame(gameId,peerUid,peerName,role,roundNum){
  const seed=getMpSeed(peerUid,rNum);
  // Reset selected game cleanly for real 2-player session (role 1 = You go first, role 2 = Opp goes first)
  if(gameId==="ttt"){tttBoard=Array(9).fill("");tttOver=false;tttWinLine=[];tttTurn=(role===1?"you":"opp");}
- else if(gameId==="ludo"){ludoReset();ludoState.turn=(role===1?"you":"opp");ludoState.msg=(role===1?"Your turn (Blue) — tap Blue Dice!":"Waiting for "+liveMp.peerName+" (Green) to roll…");}
- else if(gameId==="snl"){snlReset();snlState.turn=(role===1?"you":"opp");snlState.msg=(role===1?"Your turn — tap Blue Dice!":"Waiting for "+liveMp.peerName+" to roll…");}
+ else if(gameId==="fmatch"){fmReset(seed);}
+ else if(gameId==="animal"){aniReset(seed);}
  else if(gameId==="dots"){dotsReset();dotsState.turn=(role===1?1:2);dotsState.msg=(role===1?"Your turn (Blue) — tap any line!":"Waiting for "+liveMp.peerName+"…");}
  else if(gameId==="mem"){
   memReset();
@@ -5922,6 +6004,48 @@ function handleIncomingMpMove(parts){
    else tttTurn="you";
    renderMiniGamesPanel();
   }
+ }else if(gId==="fmatch"){
+  const rIdx=Number(parts[2]),ok=Number(parts[3]);
+  if(ok===1&&!fmState.over){
+   fmState.sOpp++;playHopPop(1);
+   if(fmState.sOpp>=5||fmState.round>=7){fmState.over=true;fmState.msg=fmState.sYou>fmState.sOpp?"🎉 You won Find Match!":(fmState.sOpp>fmState.sYou?"😅 "+liveMp.peerName+" won Find Match!":"🤝 Draw!");}
+   else{fmState.round++;fmBuildRound();fmState.msg="⚡ "+liveMp.peerName+" spotted it first! Next round!";}
+   renderMiniGamesPanel();
+  }
+ }else if(gId==="animal"){
+  const act=parts[2],val=parts[3];
+  if(act==="pick"){
+   aniState.oppSecret=Number(val);
+   if(aniState.phase==="waitopp"){
+    if(aniState.mySecret>=0)sendMpMove("animal","pick_"+aniState.mySecret);
+    aniState.phase="play";
+    aniState.turn=(liveMp.role===1?"you":"opp");
+    aniState.msg=(aniState.turn==="you")?"Both ready! Ask a trait question!":"Waiting for "+liveMp.peerName+" to ask a question…";
+   }
+  }else if(act==="q"){
+   const qCat=val,qVal=parts[4]||"",qYes=(parts[5]==="1");
+   const catObj=GW_TRAITS[qCat];
+   const optObj=catObj&&catObj.opts.find(o=>o.val===qVal);
+   const qLabel=optObj?optObj.q:(qCat+"?");
+   aniState.oppLastLog="👀 "+liveMp.peerName+" asked: \""+qLabel+"\" → "+(qYes?"✅ YES!":"❌ NO!");
+   aniState.msg=liveMp.peerName+" is flipping cards…";
+   playHopPop(1);
+  }else if(act==="pass"||act==="ask"){
+   const oppLeft=Number(val);
+   if(oppLeft>0&&oppLeft<=30)aniState.oppLeft=oppLeft;
+   aniState.turn="you";aniState.askedThisTurn=false;
+   playHopPop(2);
+   aniState.msg="⚡ "+liveMp.peerName+" passed ("+aniState.oppLeft+"/30 left) — YOUR TURN!";
+  }else if(act==="win"){
+   aniState.over=true;aniState.winner="opp";aniState.revealGuessIdx=Number(val);
+   const myA=GW_ANIMALS[aniState.mySecret];
+   playMatchChime();
+   aniState.msg="😅 "+liveMp.peerName+" guessed your "+(myA?myA.emoji+" "+myA.name:"animal")+" and won!";
+  }else if(act==="miss"){
+   aniState.turn="you";
+   aniState.msg="😂 "+liveMp.peerName+" guessed wrong! Your turn!";
+  }
+  renderMiniGamesPanel();
  }else if(gId==="ludo"){
   const tokIdx=Number(parts[2]),d=Number(parts[3]);
   ludoState.lastOppDice=d;
@@ -6893,11 +7017,11 @@ const closeSvgIcon='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" 
 function renderMiniGamesPanel(){
  const panel=document.getElementById("miniGamesPanel");if(!panel)return;
  const partnerLabel=miniGameContext==="signal"?(signalPartnerHandle||"Match"):(document.getElementById("activeChatTitle")?.textContent.replace("Chat with ","").replace(" (Preview)","")||"Partner");
- const gameTitles={ttt:"Tic-Tac-Toe",ludo:"Ludo 15×15",snl:"Snakes & Ladders",dots:"Dots & Boxes 8×8",mem:"Memory Flip",wc:"Word Chain",chk:"Checkers 8×8"};
+ const gameTitles={ttt:"Tic-Tac-Toe",fmatch:"🎯 Find Match",animal:"🐾 Guess the Animal",dots:"Dots & Boxes 8×8",mem:"Memory Flip",wc:"Word Chain",chk:"Checkers 8×8"};
  if(miniGameTab==="lobby"){
   const cards=[
-   {id:"ludo",cls:"c-ludo",title:"Ludo",tag:"15×15 CLASSIC",art:'<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="10" fill="#f8fafc"/><rect x="4" y="4" width="24" height="24" rx="6" fill="#dc2626"/><rect x="36" y="4" width="24" height="24" rx="6" fill="#16a34a"/><rect x="4" y="36" width="24" height="24" rx="6" fill="#2563eb"/><rect x="36" y="36" width="24" height="24" rx="6" fill="#eab308"/><polygon points="24,24 40,24 32,32" fill="#16a34a"/><polygon points="24,40 40,40 32,32" fill="#2563eb"/><circle cx="16" cy="48" r="5" fill="#ffffff"/><circle cx="48" cy="16" r="5" fill="#ffffff"/></svg>'},
-   {id:"snl",cls:"c-snl",title:"Snakes & Ladders",tag:"10×10 BOARD",art:'<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="10" fill="#dcfce7"/><line x1="16" y1="52" x2="32" y2="14" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><line x1="26" y1="54" x2="42" y2="16" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="42" x2="30" y2="44" stroke="#b45309" stroke-width="3"/><line x1="25" y1="30" x2="35" y2="32" stroke="#b45309" stroke-width="3"/><path d="M 48 16 Q 36 28, 48 38 T 40 54" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/><circle cx="48" cy="16" r="6" fill="#dc2626"/><circle cx="46" cy="14" r="1.5" fill="#fef08a"/><circle cx="50" cy="14" r="1.5" fill="#fef08a"/></svg>'},
+   {id:"fmatch",cls:"c-ludo",title:"Find Match",tag:"SPEED DUEL",art:'<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="12" fill="#1e293b"/><circle cx="22" cy="24" r="10" fill="#38bdf8"/><circle cx="42" cy="40" r="10" fill="#f59e0b"/><text x="22" y="29" text-anchor="middle" font-size="13">🎯</text><text x="42" y="45" text-anchor="middle" font-size="13">⚡</text><path d="M28 30 L36 34" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>'},
+   {id:"animal",cls:"c-snl",title:"Guess the Animal",tag:"GUESS WHO 2P",art:'<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="12" fill="#dcfce7"/><circle cx="32" cy="32" r="20" fill="#166534"/><text x="32" y="40" text-anchor="middle" font-size="24">🦁</text></svg>'},
    {id:"dots",cls:"c-dots",title:"Dots & Boxes",tag:"8×8 DOTS",art:'<svg viewBox="0 0 64 64"><rect x="14" y="14" width="18" height="18" rx="4" fill="rgba(56,189,248,0.45)"/><rect x="32" y="32" width="18" height="18" rx="4" fill="rgba(248,113,113,0.45)"/><line x1="14" y1="14" x2="50" y2="14" stroke="#38bdf8" stroke-width="4"/><line x1="14" y1="32" x2="50" y2="32" stroke="#f87171" stroke-width="4"/><line x1="14" y1="14" x2="14" y2="50" stroke="#38bdf8" stroke-width="4"/><line x1="32" y1="14" x2="32" y2="50" stroke="#38bdf8" stroke-width="4"/><circle cx="14" cy="14" r="4" fill="#fff"/><circle cx="32" cy="14" r="4" fill="#fff"/><circle cx="50" cy="14" r="4" fill="#fff"/><circle cx="14" cy="32" r="4" fill="#fff"/><circle cx="32" cy="32" r="4" fill="#fff"/><circle cx="50" cy="32" r="4" fill="#fff"/><circle cx="14" cy="50" r="4" fill="#fff"/><circle cx="32" cy="50" r="4" fill="#fff"/><circle cx="50" cy="50" r="4" fill="#fff"/></svg>'},
    {id:"chk",cls:"c-chk",title:"Checkers",tag:"8×8 CLASSIC",art:'<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="10" fill="#1e293b"/><rect x="6" y="6" width="26" height="26" fill="#334155"/><rect x="32" y="32" width="26" height="26" fill="#334155"/><circle cx="19" cy="19" r="9" fill="#ef4444" stroke="#fff" stroke-width="2"/><circle cx="45" cy="45" r="9" fill="#2563eb" stroke="#fff" stroke-width="2"/><circle cx="45" cy="19" r="9" fill="#ef4444" stroke="#fff" stroke-width="2"/></svg>'},
    {id:"ttt",cls:"c-ttt",title:"Tic-Tac-Toe",tag:"QUICK DUEL",art:'<svg viewBox="0 0 64 64"><line x1="24" y1="10" x2="24" y2="54" stroke="rgba(255,255,255,0.4)" stroke-width="3"/><line x1="40" y1="10" x2="40" y2="54" stroke="rgba(255,255,255,0.4)" stroke-width="3"/><line x1="10" y1="24" x2="54" y2="24" stroke="rgba(255,255,255,0.4)" stroke-width="3"/><line x1="10" y1="40" x2="54" y2="40" stroke="rgba(255,255,255,0.4)" stroke-width="3"/><path d="M12 12 L20 20 M20 12 L12 20" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="5.5" fill="none" stroke="#34d399" stroke-width="4"/><path d="M44 44 L52 52 M52 44 L44 52" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/></svg>'},
@@ -6946,6 +7070,20 @@ function renderMiniGamesPanel(){
   bodyHtml='<div class="rps-score"><span>YOU: '+tttScore.you+'</span><span>DRAW: '+tttScore.draw+'</span><span>OPP: '+tttScore.opp+'</span></div>'+
    '<p class="sub" style="text-align:center;margin:4px 0">'+statusTxt+'</p><div class="ttt-grid">'+cells+'</div>'+
    '<div class="row" style="margin-top:8px"><button type="button" class="secondary small" onclick="tttReset()">New Round</button><button type="button" class="primary small" style="margin:0" onclick="shareCurrentGameScore()">Share Score</button></div>';
+ }else if(miniGameTab==="fmatch"){
+  if(!fmState.grid.length)fmReset();
+  const topHtml=fmState.target.map(ic=>'<span class="fm-target-ico">'+ic+'</span>').join("");
+  const gridHtml=fmState.grid.map((ic,i)=>{
+   const cls=fmState.flashIdx===i?(fmState.flashOk?" hit":" miss"):"";
+   return '<button type="button" class="fm-tile'+cls+'" onclick="fmTap('+i+')">'+ic+'</button>';
+  }).join("");
+  bodyHtml='<div class="rps-score"><span>YOU: '+fmState.sYou+'</span><span>ROUND '+fmState.round+'/7</span><span>OPP: '+fmState.sOpp+'</span></div>'+
+   '<p class="sub" style="text-align:center;margin:4px 0">'+fmState.msg+'</p>'+
+   '<div class="fm-target-box" aria-label="Target symbols">'+topHtml+'</div>'+
+   '<div class="fm-grid">'+gridHtml+'</div>'+
+   '<div class="row" style="margin-top:8px"><button type="button" class="secondary small" onclick="triggerGameRematch()">New Match</button><button type="button" class="primary small" style="margin:0" onclick="shareCurrentGameScore()">Share Score</button></div>';
+ }else if(miniGameTab==="animal"){
+  bodyHtml=renderGuessWhoAnimalHtml();
  }else if(miniGameTab==="ludo"){
   const trackMap={};
   ludoState.you.forEach((p,i)=>{
@@ -7455,6 +7593,13 @@ function getActiveGameOverState(){
   const r=tttCheckWinner(tttBoard);
   return {over:true,title:r&&r.w==="X"?"🎉 You Won Tic-Tac-Toe!":(r&&r.w==="O"?"😅 Opponent Won!":"🤝 It's a Draw!"),sub:"Ready for another round or want to switch games?"};
  }
+ if(miniGameTab==="fmatch"&&fmState.over){
+  return {over:true,title:fmState.sYou>fmState.sOpp?"🎉 You Won Find Match!":(fmState.sOpp>fmState.sYou?"😅 Opponent Won Find Match!":"🤝 It's a Draw!"),sub:"Score: You "+fmState.sYou+" – "+fmState.sOpp+" Opp"};
+ }
+ if(miniGameTab==="animal"&&aniState.over){
+  const oppA=GW_ANIMALS[aniState.oppSecret];
+  return {over:true,title:aniState.winner==="you"?"🎉 You Guessed It & Won!":"😅 Opponent Guessed Your Animal!",sub:"Opponent's secret animal was "+(oppA?(oppA.emoji+" "+oppA.name):"hidden")+"."};
+ }
  if(miniGameTab==="ludo"&&ludoState.over){
   return {over:true,title:ludoState.winner==="You"?"🎉 You Won Ludo!":"😅 "+(ludoState.winner||"Opponent")+" Won Ludo!",sub:"Great match! Play a rematch or try another game."};
  }
@@ -7499,6 +7644,8 @@ function triggerGameRematch(){
   return;
  }
  if(gId==="ttt")tttReset();
+ else if(gId==="fmatch")fmReset();
+ else if(gId==="animal")aniReset();
  else if(gId==="ludo")ludoReset();
  else if(gId==="snl")snlReset();
  else if(gId==="dots")dotsReset();
@@ -7818,6 +7965,382 @@ function renderProfileAchievements(){
 
 renderProfileAchievements();
 if(Array.isArray(dropNotesCache)&&dropNotesCache.length)renderCommunityTrends(dropNotesCache);
+
+// ---------- NEW GAMES: 🎯 FIND MATCH (SPEED DUEL) & 🐾 GUESS THE ANIMAL (SHADOW QUIZ) ----------
+const FM_POOL=["🔥","⚡","🍕","🚀","🎸","💎","🌈","🐼","🦊","🐙","🍉","🏀","🎧","🌙","🌻","🦋","🎲","👑","🍩","🛸","🦜","🌵","🎯","🍓"];
+let fmState={seed:101,round:1,sYou:0,sOpp:0,target:[],grid:[],matchIcon:"",over:false,flashIdx:-1,flashOk:false,msg:"Find the 1 matching icon between top & grid!"};
+let fmBotTimer=null;
+
+function fmNextRand(s){return (Math.imul(s,1664525)+1013904223)>>>0;}
+function fmBuildRound(){
+ if(fmBotTimer){clearTimeout(fmBotTimer);fmBotTimer=null;}
+ let s=fmNextRand(fmState.seed + fmState.round*7919);
+ const pool=[...FM_POOL];
+ for(let i=pool.length-1;i>0;i--){s=fmNextRand(s);const j=s%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]];}
+ const matchIcon=pool[0];
+ const target=[matchIcon,...pool.slice(1,6)];
+ const grid=[matchIcon,...pool.slice(6,14)];
+ for(let i=target.length-1;i>0;i--){s=fmNextRand(s);const j=s%(i+1);[target[i],target[j]]=[target[j],target[i]];}
+ for(let i=grid.length-1;i>0;i--){s=fmNextRand(s);const j=s%(i+1);[grid[i],grid[j]]=[grid[j],grid[i]];}
+ fmState.matchIcon=matchIcon;fmState.target=target;fmState.grid=grid;fmState.flashIdx=-1;fmState.flashOk=false;
+ if(!isRealMp()&&!fmState.over){
+  fmBotTimer=setTimeout(()=>{
+   if(miniGameTab!=="fmatch"||fmState.over||isRealMp())return;
+   fmState.sOpp++;
+   if(fmState.sOpp>=5||fmState.round>=7){fmState.over=true;fmState.msg=fmState.sYou>fmState.sOpp?"🎉 You won Find Match!":"😅 Bot was faster this time!";}
+   else{fmState.round++;fmBuildRound();fmState.msg="⏱️ Too slow — Bot scored! Spot the next match!";}
+   renderMiniGamesPanel();
+  },6500);
+ }
+}
+function fmReset(seedVal){
+ if(fmBotTimer){clearTimeout(fmBotTimer);fmBotTimer=null;}
+ fmState={seed:Number(seedVal)||(Date.now()&0xfffff),round:1,sYou:0,sOpp:0,target:[],grid:[],matchIcon:"",over:false,flashIdx:-1,flashOk:false,msg:"Tap the 1 icon that appears in BOTH boxes!"};
+ fmBuildRound();
+}
+function fmTap(idx){
+ if(fmState.over||fmState.flashIdx!==-1)return;
+ const picked=fmState.grid[idx];
+ if(picked===fmState.matchIcon){
+  if(fmBotTimer){clearTimeout(fmBotTimer);fmBotTimer=null;}
+  fmState.flashIdx=idx;fmState.flashOk=true;fmState.sYou++;playMatchChime();
+  if(isRealMp())sendMpMove("fmatch",fmState.round+"_1");
+  renderMiniGamesPanel();
+  setTimeout(()=>{
+   if(fmState.sYou>=5||fmState.round>=7){
+    fmState.over=true;fmState.flashIdx=-1;
+    fmState.msg=fmState.sYou>fmState.sOpp?"🎉 You won Find Match!":(fmState.sOpp>fmState.sYou?"😅 Opponent won!":"🤝 Draw!");
+   }else{
+    fmState.round++;fmBuildRound();fmState.msg="⚡ Nice catch! Spot the next match!";
+   }
+   renderMiniGamesPanel();
+  },360);
+ }else{
+  fmState.flashIdx=idx;fmState.flashOk=false;fmState.msg="❌ Wrong icon — look closely!";
+  renderMiniGamesPanel();
+  setTimeout(()=>{fmState.flashIdx=-1;renderMiniGamesPanel();},300);
+ }
+}
+
+const GW_ANIMALS=[
+ {emoji:"🐋",name:"Orca",color:"BlackWhite",home:"Water",legs:"0",body:"Smooth",features:"Fins",pattern:"Spots"},
+ {emoji:"🐪",name:"Camel",color:"Brown",home:"Land",legs:"4",body:"Fur",features:"Tail",pattern:"Plain"},
+ {emoji:"🦞",name:"Lobster",color:"Red",home:"Water",legs:"6+",body:"Shell",features:"Claws",pattern:"Plain"},
+ {emoji:"🦌",name:"Deer",color:"Brown",home:"Land",legs:"4",body:"Fur",features:"Horns",pattern:"Plain"},
+ {emoji:"🐠",name:"Clownfish",color:"Red",home:"Water",legs:"0",body:"Smooth",features:"Fins",pattern:"Stripes"},
+ {emoji:"🦩",name:"Flamingo",color:"Red",home:"Both",legs:"2",body:"Feathers",features:"Wings",pattern:"Plain"},
+ {emoji:"🦏",name:"Rhino",color:"Grey",home:"Land",legs:"4",body:"Smooth",features:"Horns",pattern:"Plain"},
+ {emoji:"🐍",name:"Snake",color:"Green",home:"Land",legs:"0",body:"Smooth",features:"Tail",pattern:"Stripes"},
+ {emoji:"🕊️",name:"Pigeon",color:"Grey",home:"Air",legs:"2",body:"Feathers",features:"Wings",pattern:"Plain"},
+ {emoji:"🐌",name:"Snail",color:"Brown",home:"Land",legs:"0",body:"Shell",features:"None",pattern:"Plain"},
+ {emoji:"🐟",name:"Goldfish",color:"Red",home:"Water",legs:"0",body:"Smooth",features:"Fins",pattern:"Plain"},
+ {emoji:"🦭",name:"Walrus",color:"Brown",home:"Both",legs:"0",body:"Smooth",features:"Tusks",pattern:"Plain"},
+ {emoji:"🦒",name:"Giraffe",color:"Brown",home:"Land",legs:"4",body:"Fur",features:"Horns",pattern:"Spots"},
+ {emoji:"🐼",name:"Panda",color:"BlackWhite",home:"Land",legs:"4",body:"Fur",features:"Ears",pattern:"Spots"},
+ {emoji:"🐢",name:"Tortoise",color:"Green",home:"Land",legs:"4",body:"Shell",features:"None",pattern:"Spots"},
+ {emoji:"🐸",name:"Frog",color:"Green",home:"Both",legs:"4",body:"Smooth",features:"None",pattern:"Plain"},
+ {emoji:"🐄",name:"Cow",color:"BlackWhite",home:"Land",legs:"4",body:"Fur",features:"Horns",pattern:"Spots"},
+ {emoji:"🦈",name:"Shark",color:"Grey",home:"Water",legs:"0",body:"Smooth",features:"Fins",pattern:"Plain"},
+ {emoji:"🦜",name:"Parrot",color:"Green",home:"Air",legs:"2",body:"Feathers",features:"Wings",pattern:"Plain"},
+ {emoji:"🦀",name:"Crab",color:"Red",home:"Both",legs:"6+",body:"Shell",features:"Claws",pattern:"Plain"},
+ {emoji:"🐯",name:"Tiger",color:"Red",home:"Land",legs:"4",body:"Fur",features:"Tail",pattern:"Stripes"},
+ {emoji:"🦛",name:"Hippo",color:"Grey",home:"Both",legs:"4",body:"Smooth",features:"Ears",pattern:"Plain"},
+ {emoji:"🦓",name:"Zebra",color:"BlackWhite",home:"Land",legs:"4",body:"Fur",features:"Tail",pattern:"Stripes"},
+ {emoji:"🐙",name:"Octopus",color:"Red",home:"Water",legs:"6+",body:"Smooth",features:"None",pattern:"Plain"},
+ {emoji:"🦊",name:"Fox",color:"Red",home:"Land",legs:"4",body:"Fur",features:"Ears",pattern:"Plain"},
+ {emoji:"🐊",name:"Crocodile",color:"Green",home:"Both",legs:"4",body:"Smooth",features:"Tail",pattern:"Plain"},
+ {emoji:"🦅",name:"Eagle",color:"Brown",home:"Air",legs:"2",body:"Feathers",features:"Wings",pattern:"Plain"},
+ {emoji:"🐘",name:"Elephant",color:"Grey",home:"Land",legs:"4",body:"Smooth",features:"Tusks",pattern:"Plain"},
+ {emoji:"🐆",name:"Cheetah",color:"Brown",home:"Land",legs:"4",body:"Fur",features:"Tail",pattern:"Spots"},
+ {emoji:"🐧",name:"Penguin",color:"BlackWhite",home:"Both",legs:"2",body:"Feathers",features:"Fins",pattern:"Plain"}
+];
+const GW_TRAITS={
+ color:{icon:"🎨",label:"Color",title:"MAIN COLOR",opts:[
+  {val:"Red",ico:"🔴",lbl:"Red / Orange",q:"Is it mainly red or orange?"},
+  {val:"Green",ico:"🟢",lbl:"Green",q:"Is it mainly green?"},
+  {val:"Brown",ico:"🟤",lbl:"Brown / Yellow",q:"Is it mainly brown or yellow?"},
+  {val:"Grey",ico:"⚪",lbl:"Grey",q:"Is it mainly grey?"},
+  {val:"BlackWhite",ico:"⚫",lbl:"Black & White",q:"Is it black and white?"}
+ ]},
+ home:{icon:"🌍",label:"Home",title:"MAIN HOME",opts:[
+  {val:"Water",ico:"💧",lbl:"Water",q:"Is it most at home in water?"},
+  {val:"Land",ico:"🌿",lbl:"Land",q:"Is it most at home on land?"},
+  {val:"Air",ico:"☁️",lbl:"Air",q:"Does it fly in the air?"},
+  {val:"Both",ico:"🌊",lbl:"Land & Water",q:"Does it live on both land and water?"}
+ ]},
+ legs:{icon:"🐾",label:"Legs",title:"NUMBER OF LEGS",opts:[
+  {val:"0",ico:"0️⃣",lbl:"0 Legs",q:"Does it have 0 legs?"},
+  {val:"2",ico:"2️⃣",lbl:"2 Legs",q:"Does it have 2 legs?"},
+  {val:"4",ico:"4️⃣",lbl:"4 Legs",q:"Does it have 4 legs?"},
+  {val:"6+",ico:"🐙",lbl:"6+ Legs",q:"Does it have 6 or more legs?"}
+ ]},
+ body:{icon:"🪶",label:"Body",title:"BODY COVERING",opts:[
+  {val:"Fur",ico:"🦊",lbl:"Fur",q:"Does it have fur?"},
+  {val:"Shell",ico:"🐚",lbl:"Hard Shell",q:"Does it have a hard shell?"},
+  {val:"Feathers",ico:"🪶",lbl:"Feathers",q:"Does it have feathers?"},
+  {val:"Smooth",ico:"🪨",lbl:"Smooth / Scales",q:"Does it have smooth or scaly skin?"}
+ ]},
+ features:{icon:"🦌",label:"Features",title:"SPECIAL FEATURES",opts:[
+  {val:"Horns",ico:"🦌",lbl:"Horns / Antlers",q:"Can you see horns or antlers?"},
+  {val:"Tusks",ico:"🦷",lbl:"Tusks",q:"Does it have tusks?"},
+  {val:"Fins",ico:"🐬",lbl:"Fins / Flippers",q:"Does it have fins or flippers?"},
+  {val:"Wings",ico:"🦅",lbl:"Wings",q:"Does it have wings?"},
+  {val:"Tail",ico:"🐒",lbl:"Visible Tail",q:"Does it have a long visible tail?"},
+  {val:"Ears",ico:"👂",lbl:"Visible Ears",q:"Does it have big visible ears?"}
+ ]},
+ pattern:{icon:"🦓",label:"Pattern",title:"PATTERN",opts:[
+  {val:"Stripes",ico:"🦓",lbl:"Stripes",q:"Does it have stripes?"},
+  {val:"Spots",ico:"🐆",lbl:"Spots / Patches",q:"Does it have spots or patches?"},
+  {val:"Plain",ico:"🟤",lbl:"Plain",q:"Is it plain with no stripes or spots?"}
+ ]}
+};
+let aniState={phase:"pick",mySecret:-1,oppSecret:-1,elim:new Set(),botElim:new Set(),oppLeft:30,oppLastLog:"",undoStack:[],turn:"you",openModalCat:"",askedThisTurn:false,lastQ:"",lastAns:null,lastCat:"",lastVal:"",usedCats:new Set(),guessMode:false,revealGuessIdx:-1,over:false,winner:"",msg:"Choose your secret animal!"};
+
+function aniReset(){
+ aniState={phase:"pick",mySecret:-1,oppSecret:-1,elim:new Set(),botElim:new Set(),oppLeft:30,oppLastLog:"",undoStack:[],turn:"you",openModalCat:"",askedThisTurn:false,lastQ:"",lastAns:null,lastCat:"",lastVal:"",usedCats:new Set(),guessMode:false,revealGuessIdx:-1,over:false,winner:"",msg:"Choose your secret animal!"};
+}
+function gwTapCard(idx){
+ if(aniState.over)return;
+ if(aniState.phase==="pick"){
+  aniState.mySecret=idx;
+  const a=GW_ANIMALS[idx];
+  playHopPop(1);
+  aniState.msg="Selected "+a.emoji+" "+a.name+" — tap CONFIRM!";
+  renderMiniGamesPanel();return;
+ }
+ if(aniState.phase!=="play")return;
+ if(aniState.guessMode){
+  if(aniState.turn!=="you")return;
+  gwFinalizeGuess(idx);return;
+ }
+ // Flip card down / up with undo history!
+ playHopPop(1);
+ if(aniState.elim.has(idx)){aniState.elim.delete(idx);aniState.undoStack.push({idx,wasElim:true});}
+ else{aniState.elim.add(idx);aniState.undoStack.push({idx,wasElim:false});}
+ renderMiniGamesPanel();
+}
+function gwUndoFlip(){
+ const last=aniState.undoStack.pop();
+ if(!last)return;
+ playHopPop(1);
+ if(last.wasElim)aniState.elim.add(last.idx);else aniState.elim.delete(last.idx);
+ renderMiniGamesPanel();
+}
+function gwConfirmPick(){
+ if(aniState.mySecret<0)return;
+ playHopPop(2);
+ if(isRealMp()){
+  sendMpMove("animal","pick_"+aniState.mySecret);
+  if(aniState.oppSecret>=0){
+   aniState.phase="play";aniState.turn=(liveMp.role===1?"you":"opp");
+   aniState.msg=(aniState.turn==="you")?"Your turn! Tap a trait below to ask a question.":"Waiting for "+liveMp.peerName+"…";
+  }else{
+   aniState.phase="waitopp";
+   aniState.msg="Locked! Waiting for "+liveMp.peerName+" to choose their animal…";
+  }
+ }else{
+  aniState.oppSecret=Math.floor(Math.random()*GW_ANIMALS.length);
+  aniState.phase="play";aniState.turn="you";
+  aniState.msg="Your turn! Tap one of the 6 trait buttons below.";
+ }
+ renderMiniGamesPanel();
+}
+function gwOpenCatModal(cat){
+ if(aniState.phase!=="play"||aniState.turn!=="you"||aniState.askedThisTurn||aniState.over)return;
+ aniState.openModalCat=cat;aniState.guessMode=false;
+ renderMiniGamesPanel();
+}
+function gwCloseCatModal(){aniState.openModalCat="";renderMiniGamesPanel();}
+function gwAskTrait(cat,val,qText){
+ if(aniState.phase!=="play"||aniState.turn!=="you"||aniState.over||aniState.oppSecret<0)return;
+ const target=GW_ANIMALS[aniState.oppSecret];
+ const isYes=(target[cat]===val);
+ aniState.openModalCat="";
+ aniState.askedThisTurn=true;
+ aniState.lastQ=qText;
+ aniState.lastAns=isYes;
+ aniState.lastCat=cat;
+ aniState.lastVal=val;
+ aniState.usedCats.add(cat);
+ playHopPop(isYes?2:1);
+ if(isRealMp())sendMpMove("animal","q_"+cat+"_"+val+"_"+(isYes?1:0));
+ aniState.msg="Tap cards to flip non-matching animals, then tap PASS (or GUESS)!";
+ renderMiniGamesPanel();
+}
+function gwAutoFlipLast(){
+ if(!aniState.lastCat||aniState.lastAns===null)return;
+ const cat=aniState.lastCat,val=aniState.lastVal,isYes=aniState.lastAns;
+ GW_ANIMALS.forEach((a,i)=>{
+  const match=(a[cat]===val);
+  if((isYes&&!match)||(!isYes&&match)){
+   if(!aniState.elim.has(i)){aniState.elim.add(i);aniState.undoStack.push({idx:i,wasElim:false});}
+  }
+ });
+ playHopPop(2);
+ renderMiniGamesPanel();
+}
+function gwPassTurn(){
+ if(aniState.phase!=="play"||aniState.turn!=="you"||aniState.over)return;
+ aniState.askedThisTurn=false;aniState.guessMode=false;aniState.turn="opp";
+ aniState.msg=isRealMp()?("Passed! Waiting for "+liveMp.peerName+"'s turn…"):"Bot is asking a question…";
+ const myLeft=GW_ANIMALS.length-aniState.elim.size;
+ if(isRealMp())sendMpMove("animal","pass_"+myLeft);
+ else setTimeout(gwBotTurn,1000);
+ renderMiniGamesPanel();
+}
+function gwTriggerSmartGuess(){
+ if(aniState.phase!=="play"||aniState.turn!=="you"||aniState.over)return;
+ const remaining=GW_ANIMALS.map((_,i)=>i).filter(i=>!aniState.elim.has(i));
+ if(remaining.length===1){
+  gwFinalizeGuess(remaining[0]);return;
+ }
+ aniState.guessMode=!aniState.guessMode;
+ aniState.msg=aniState.guessMode?"🎯 Tap the 1 animal you want to GUESS!":"Tap cards to eliminate or tap PASS.";
+ renderMiniGamesPanel();
+}
+function gwFinalizeGuess(idx){
+ aniState.guessMode=false;aniState.revealGuessIdx=idx;
+ const ok=(idx===aniState.oppSecret);
+ if(ok){
+  aniState.over=true;aniState.winner="you";playMatchChime();
+  aniState.msg="🎉 YOU WIN! You guessed "+GW_ANIMALS[idx].emoji+" "+GW_ANIMALS[idx].name+"!";
+  if(isRealMp())sendMpMove("animal","win_"+idx);
+ }else{
+  aniState.elim.add(idx);aniState.askedThisTurn=false;aniState.turn="opp";
+  aniState.msg="😅 Wrong guess ("+GW_ANIMALS[idx].name+")! "+(isRealMp()?"Now "+liveMp.peerName+"'s turn…":"Bot's turn…");
+  if(isRealMp())sendMpMove("animal","miss_"+idx);
+  else setTimeout(gwBotTurn,1100);
+ }
+ renderMiniGamesPanel();
+}
+function gwBotTurn(){
+ if(aniState.over||isRealMp()||aniState.phase!=="play")return;
+ const myTarget=GW_ANIMALS[aniState.mySecret];
+ const botPool=GW_ANIMALS.map((_,i)=>i).filter(i=>!aniState.botElim.has(i));
+ if(botPool.length<=1){
+  aniState.over=true;aniState.winner="opp";playMatchChime();
+  aniState.oppLastLog="🤖 Bot narrowed it down to 1 and guessed "+(myTarget?myTarget.emoji+" "+myTarget.name:"your animal")+"!";
+  aniState.msg="😅 Bot guessed your "+(myTarget?myTarget.emoji+" "+myTarget.name:"animal")+" first!";
+  renderMiniGamesPanel();return;
+ }
+ // Pick a real trait question that splits the bot's remaining candidates
+ const cats=Object.keys(GW_TRAITS);
+ let best=null,bestDiff=999;
+ cats.forEach(c=>{
+  GW_TRAITS[c].opts.forEach(o=>{
+   let yesCnt=0;
+   botPool.forEach(idx=>{if(GW_ANIMALS[idx][c]===o.val)yesCnt++;});
+   if(yesCnt>0&&yesCnt<botPool.length){
+    const diff=Math.abs(yesCnt-(botPool.length/2));
+    if(diff<bestDiff){bestDiff=diff;best={c,o};}
+   }
+  });
+ });
+ if(best&&myTarget){
+  const isYes=(myTarget[best.c]===best.o.val);
+  GW_ANIMALS.forEach((a,i)=>{
+   const m=(a[best.c]===best.o.val);
+   if((isYes&&!m)||(!isYes&&m))aniState.botElim.add(i);
+  });
+  aniState.oppLeft=GW_ANIMALS.length-aniState.botElim.size;
+  aniState.oppLastLog="🤖 Bot asked: \""+best.o.q+"\" → "+(isYes?"✅ YES!":"❌ NO!")+" ("+aniState.oppLeft+"/30 left)";
+  if(aniState.oppLeft===1&&Math.random()<0.65){
+   aniState.over=true;aniState.winner="opp";playMatchChime();
+   aniState.msg="😅 Bot found your "+myTarget.emoji+" "+myTarget.name+" first!";
+   renderMiniGamesPanel();return;
+  }
+ }
+ aniState.turn="you";aniState.askedThisTurn=false;
+ playHopPop(2);
+ aniState.msg="⚡ Bot passed ("+aniState.oppLeft+"/30 left) — YOUR TURN!";
+ renderMiniGamesPanel();
+}
+function renderGuessWhoAnimalHtml(){
+ const myA=aniState.mySecret>=0?GW_ANIMALS[aniState.mySecret]:null;
+ const leftCount=GW_ANIMALS.length-aniState.elim.size;
+ const isBlue=(isRealMp()&&liveMp.role===2);
+ const cardsHtml=GW_ANIMALS.map((a,i)=>{
+  let cls="gw-card";
+  if(aniState.phase==="pick"&&aniState.mySecret===i)cls+=" selected";
+  else if(aniState.phase!=="pick"&&aniState.elim.has(i))cls+=" elim";
+  if(aniState.guessMode&&!aniState.elim.has(i))cls+=" guess-pick";
+  return '<button type="button" class="'+cls+'" onclick="gwTapCard('+i+')"><span class="gw-em">'+a.emoji+'</span><span class="gw-nm">'+a.name+'</span></button>';
+ }).join("");
+ const topBar='<div class="row" style="align-items:center;justify-content:space-between;margin-bottom:4px">'+
+  '<span class="gw-my-pill">'+(myA?('Secret: '+myA.emoji+' '+myA.name):'Choose your animal!')+'</span>'+
+  '<span class="comment-note" style="margin:0;font-weight:800">You: '+leftCount+' · Opp: '+aniState.oppLeft+'</span>'+
+ '</div>'+
+ (aniState.oppLastLog?'<div class="gw-ans-card" style="padding:6px 10px;margin:2px 0 5px;font-size:11.5px;font-weight:700">'+aniState.oppLastLog+'</div>':'');
+
+ let bottomArea="";
+ if(aniState.phase==="pick"){
+  bottomArea='<button type="button" class="primary gw-guess-ready" style="margin-top:6px;width:100%" onclick="gwConfirmPick()" '+(aniState.mySecret<0?'disabled':'')+'>CONFIRM</button>';
+ }else if(aniState.phase==="waitopp"){
+  bottomArea='<p class="sub" style="text-align:center;margin:10px 0">⏳ Waiting for '+String(liveMp.peerName||"opponent").replace(/</g,"&lt;")+' to choose their animal…</p>';
+ }else if(aniState.over){
+  const oppA=aniState.oppSecret>=0?GW_ANIMALS[aniState.oppSecret]:null;
+  const myA2=aniState.mySecret>=0?GW_ANIMALS[aniState.mySecret]:null;
+  if(oppA&&myA2){
+   bottomArea='<div class="gw-reveal-row">'+
+    '<div class="gw-reveal-slot"><small style="font-weight:800;color:#9a3412">Your Secret</small><span class="big-em">'+myA2.emoji+'</span><strong>'+myA2.name+'</strong></div>'+
+    '<div class="gw-reveal-slot blue"><small style="font-weight:800;color:#1d4ed8">Opponent Secret</small><span class="big-em">'+oppA.emoji+'</span><strong>'+oppA.name+'</strong></div>'+
+   '</div>';
+  }
+ }else if(aniState.askedThisTurn){
+  const canInstantGuess=(leftCount===1);
+  bottomArea='<div class="gw-ans-card">'+
+    '<p class="gw-ans-q">'+aniState.lastQ+'</p>'+
+    '<p class="gw-ans-v '+(aniState.lastAns?'yes':'no')+'">'+(aniState.lastAns?'✅ Yes!':'❌ No!')+'</p>'+
+    '<div style="margin-top:6px"><button type="button" class="secondary small fit" style="margin:0;font-size:11px" onclick="gwAutoFlipLast()">✨ Auto-Flip Non-Matching</button></div>'+
+   '</div>'+
+   '<div class="gw-turn-bar">'+
+    '<button type="button" class="secondary small fit" style="margin:0" onclick="gwUndoFlip()" '+(aniState.undoStack.length?'':'disabled')+'>↩️ Undo</button>'+
+    (canInstantGuess
+     ?'<button type="button" class="primary gw-pass-btn gw-guess-ready" onclick="gwTriggerSmartGuess()">🎯 GUESS THIS ANIMAL!</button>'
+     :'<button type="button" class="primary gw-pass-btn" onclick="gwPassTurn()">PASS TURN →</button>')+
+   '</div>';
+ }else{
+  const isMyTurn=(aniState.turn==="you");
+  const cats=Object.entries(GW_TRAITS).map(([k,v])=>'<button type="button" class="gw-cat-btn'+(aniState.usedCats.has(k)?' used':'')+'" onclick="gwOpenCatModal(\''+k+'\')" '+(isMyTurn?'':'disabled')+'><span class="gw-cat-ico">'+v.icon+'</span><span>'+v.label+'</span></button>').join("");
+  bottomArea='<div class="gw-cat-grid">'+cats+'</div>'+
+   '<div class="row" style="margin-top:4px">'+(leftCount===1?'<button type="button" class="primary gw-guess-ready small" style="margin:0" onclick="gwTriggerSmartGuess()" '+(isMyTurn?'':'disabled')+'>🎯 GUESS THIS ANIMAL!</button>':'<span class="comment-note" style="margin:4px 0">Narrow down to 1 animal to unlock GUESS!</span>')+'<button type="button" class="secondary small fit" onclick="triggerGameRematch()">Restart</button></div>';
+ }
+
+ // Centered Trait Popup Modal (exact video style!)
+ let modalHtml="";
+ if(aniState.openModalCat&&GW_TRAITS[aniState.openModalCat]){
+  const catObj=GW_TRAITS[aniState.openModalCat];
+  const optsHtml=catObj.opts.map(o=>'<button type="button" class="gw-modal-opt" onclick="gwAskTrait(\''+aniState.openModalCat+'\',\''+o.val+'\',\''+o.q.replace(/'/g,"")+'\')"><span style="font-size:24px">'+o.ico+'</span><span>'+o.lbl+'</span></button>').join("");
+  modalHtml='<div class="gw-modal-backdrop" onclick="if(event.target===this)gwCloseCatModal()"><div class="gw-modal-box"><button type="button" class="gw-modal-close" onclick="gwCloseCatModal()">✕</button><h3 style="margin:0;font-size:17px;letter-spacing:.03em">'+catObj.title+'</h3><div class="gw-modal-grid">'+optsHtml+'</div></div></div>';
+ }
+
+ return topBar+'<p class="sub" style="text-align:center;margin:2px 0 4px">'+aniState.msg+'</p><div class="gw-tray'+(isBlue?' blue':'')+'"><div class="gw-grid">'+cardsHtml+'</div></div>'+bottomArea+modalHtml;
+}
+
+// ---------- QA AUDIT FIXES: LANGUAGE QUEUE TAGS, ANTI-REMATCH & LOADING TIMEOUT RETRY ----------
+let lastSkippedSignalUid=null,lastSkippedSignalAt=0,signalSearchStartedAt=0;
+const SIG_LANG_CODES={English:"EN",Telugu:"TE",Hindi:"HI",Tamil:"TA",Spanish:"ES"};
+const SIG_CODE_TO_LANG={EN:"English",TE:"Telugu",HI:"Hindi",TA:"Tamil",ES:"Spanish"};
+function encodeSignalLangHandle(name,lang){
+ const clean=String(name||"Explorer").replace(/^\[[A-Z]{2}\]/,"").trim()||"Explorer";
+ const code=SIG_LANG_CODES[lang];
+ return code?("["+code+"]"+clean).slice(0,30):clean.slice(0,30);
+}
+function parseSignalLangHandle(raw){
+ const s=String(raw||"Explorer");
+ const m=s.match(/^\[([A-Z]{2})\](.*)$/);
+ if(m&&SIG_CODE_TO_LANG[m[1]])return {lang:SIG_CODE_TO_LANG[m[1]],name:(m[2]||"Explorer").trim()||"Explorer"};
+ return {lang:"Any",name:s};
+}
+function armLoadingGuard(elId,stillSubstr,retryFnName,errLabel){
+ setTimeout(()=>{
+  const el=document.getElementById(elId);
+  if(!el||guestMode)return;
+  if((el.textContent||"").includes(stillSubstr)){
+   el.innerHTML='<div class="empty">⚠️ '+String(errLabel||"Connection slow").replace(/</g,"&lt;")+'<div style="margin-top:8px"><button type="button" class="secondary small fit" onclick="'+retryFnName+'()">🔄 Retry</button></div></div>';
+  }
+ },8500);
+}
 </script>
 <div id="privacyCurtain" class="hidden" onclick="togglePrivacyCurtain(false)" role="dialog" aria-label="Privacy Screen">
  <div class="privacy-curtain-card">
