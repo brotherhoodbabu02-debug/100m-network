@@ -5,6 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="100m Network — privacy-first anonymous ~100m proximity radar, global chat, instant signal match, live voice calls, and 2-player arcade games.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="100m Network">
+<meta property="og:title" content="100m Network — Connect Beyond Boundaries">
+<meta property="og:description" content="Anonymous ~100m proximity radar, global chat, instant signal match, live voice rooms, and 2-player games. Zero exact GPS stored.">
+<meta property="og:url" content="https://100m-network.vercel.app/">
+<meta property="og:image" content="https://100m-network.vercel.app/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="100m Network — Connect Beyond Boundaries">
+<meta name="twitter:description" content="Anonymous ~100m proximity radar, global chat, signal match, live voice rooms & 2-player games.">
+<meta name="twitter:image" content="https://100m-network.vercel.app/icon-512.png">
 <meta name="theme-color" content="#09090b">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -1748,7 +1758,7 @@ footer.note{margin-bottom:28px}
 }
 
 
-/* ---------- 100M NETWORK LUXURY GOLD-RADAR BRAND LOGO ---------- */
+/* ---------- 100m Network LUXURY GOLD-RADAR BRAND LOGO ---------- */
 .brand-lockup{
  display:inline-flex;align-items:center;gap:12px;margin-bottom:6px;
 }
@@ -1787,7 +1797,7 @@ footer.note{margin-bottom:28px}
 .brand-orbit{transform-origin:32px 32px;animation:orbitSpin 9s linear infinite}
 
 
-/* ---------- FINALIZED 100M NETWORK HEADER & HERO LOGO IMAGE ---------- */
+/* ---------- FINALIZED 100m Network HEADER & HERO LOGO IMAGE ---------- */
 .brand-header-img{height:30px;width:auto;max-width:190px;display:block;object-fit:contain;border-radius:6px}
 .brand-hero-img{height:48px;width:auto;max-width:92%;display:block;object-fit:contain;border-radius:8px;margin-bottom:6px}
 .auth-title .brand-hero-img{height:54px;margin:0 auto 8px}
@@ -2573,6 +2583,16 @@ body:not(.light-mode) .gw-modal-opt{background:#0f172a;color:#f8fafc;border-colo
 body.light-mode .age-consent-row{background:#EFECE3;border-color:rgba(46,58,47,0.15);color:#2E3A2F}
 .age-consent-row input[type="checkbox"]{width:18px;height:18px;margin:1px 0 0;flex-shrink:0;accent-color:#C96F4F;cursor:pointer}
 .age-consent-row a{color:#C96F4F;font-weight:700;text-decoration:underline;cursor:pointer}
+
+/* === WCAG AA ACCESSIBLE CONTRAST & LOADING SKELETONS === */
+body.light-mode{--muted:#525D53;--subtext:#4B564C}
+body.light-mode .sub,body.light-mode .comment-note,body.light-mode .muted{color:#525D53!important}
+body:not(.light-mode){--muted:#AEB6BE;--subtext:#C2C9D0}
+#netStatusBanner.hidden{display:none!important}
+.sk-wrap{display:flex;flex-direction:column;gap:8px;padding:6px 2px}
+.sk-line{height:13px;border-radius:8px;background:linear-gradient(90deg,rgba(127,127,127,0.12) 25%,rgba(127,127,127,0.24) 50%,rgba(127,127,127,0.12) 75%);background-size:200% 100%;animation:skShimmer 1.3s ease-in-out infinite}
+.sk-line.w-60{width:60%}.sk-line.w-85{width:85%}.sk-line.w-45{width:45%}.sk-line.tall{height:44px;border-radius:12px}
+@keyframes skShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 </style>
 <script type="text/javascript">
 window.addEventListener("load",function(){setTimeout(function(){
@@ -2620,7 +2640,7 @@ window.addEventListener("load",function(){setTimeout(function(){
    <path stroke-linejoin="round" stroke-linecap="round" stroke-width="7" stroke="url(#gCyan)" d="M 10 54 L 10 12 L 32 36 L 54 12 L 54 54" class="dash" pathLength="360"></path>
   </svg>
  </div>
- <div class="splash-sub">100M NETWORK</div>
+ <div class="splash-sub">100m Network</div>
  <div class="splash-bar"><i></i></div>
 </div>
 <header><div class="logo"><div class="brand-v2 header-sz" aria-label="100m network"><span class="v2-emblem"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="41" stroke="currentColor" stroke-width="6.5"/><circle cx="50" cy="50" r="24" stroke="currentColor" stroke-width="4.5"/><circle cx="50" cy="50" r="8.5" fill="currentColor"/><g class="brand-orbit"><circle cx="79" cy="21" r="6" fill="currentColor"/><circle cx="15" cy="71" r="6" fill="currentColor"/></g></svg></span><span class="v2-text"><span class="v2-top">100m</span><span class="v2-bot">network</span></span></div></div><div class="header-right"><button type="button" id="privacyHideBtn" class="privacy-hide-btn" onclick="togglePrivacyCurtain(true)" aria-label="Quick Privacy Hide" title="Quick Privacy Hide">👁️</button><label id="theme-toggle-button" aria-label="Toggle Day and Night mode" title="Day / Night Mode">
@@ -2866,7 +2886,7 @@ window.addEventListener("load",function(){setTimeout(function(){
    </div>
   </div>
   <p id="dropNoteStatus" class="comment-note" style="margin-top:6px"></p>
-  <div id="dropNotesList" class="drop-notes-list"><div class="empty">Loading recent 24h notes…</div></div>
+  <div id="dropNotesList" class="drop-notes-list"><div class="sk-wrap" aria-label="Loading recent 24h notes"><div class="sk-line tall"></div><div class="sk-line w-85"></div><div class="sk-line w-60"></div><span style="font-size:11px;color:var(--muted)">Loading recent 24h notes…</span></div></div>
  </div>
 
  <button type="button" class="safety-pill-bar" onclick="go('safety')">🛡️ Zero GPS stored · Tap any avatar to Report or Block</button>
@@ -3054,7 +3074,7 @@ window.addEventListener("load",function(){setTimeout(function(){
      <p id="globalChatStatus" class="message muted">Connecting to Global Chat...</p>
      <div class="global-online-wrap"><p class="comment-note">Online members</p><div id="globalOnlineMembers" class="global-online-list"><span class="muted">Loading...</span></div></div>
      <div id="globalTypingStatus" class="typing-slot" aria-live="polite"></div>
-     <div id="globalChatMessages" class="global-chat-messages"><div class="empty">Loading messages...</div></div>
+     <div id="globalChatMessages" class="global-chat-messages"><div class="sk-wrap" aria-label="Loading messages"><div class="sk-line w-60"></div><div class="sk-line tall"></div><div class="sk-line w-45"></div><span style="font-size:11px;color:var(--muted)">Loading messages...</span></div></div>
      <div id="globalReplyPreview" class="tile hidden"><div class="row"><div style="flex:1"><strong id="globalReplyName">Replying</strong><p id="globalReplyText" class="comment-note"></p></div><button class="secondary small fit" onclick="cancelGlobalReply()">Cancel</button></div></div>
      <div class="global-chat-input"><textarea id="globalMessageInput" maxlength="500" placeholder="Write a message to everyone..." oninput="handleGlobalTyping()"></textarea><button class="primary" style="width:auto;margin:0" id="globalSendButton" onclick="sendGlobalMessage()" aria-label="Send message"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2" fill="#ffffff" stroke="#ffffff"/></svg></button></div>
      <p class="comment-note global-fs-hide">Messages are shared with all signed-in members. Messages older than 24 hours are automatically deleted.</p>
@@ -8003,18 +8023,20 @@ function renderProfileAchievements(){
 (function initNetworkBanner(){
  const banner=document.getElementById("netStatusBanner");
  if(!banner)return;
- const setOffline=(isOff)=>{
-  banner.classList.toggle("show",!!isOff);
-  if(!isOff&&navigator.onLine&&typeof showLiveFloatToast==="function"&&banner.dataset.wasOff==="1"){
+ const setOffline=()=>{
+  const isOff=(navigator.onLine===false);
+  banner.classList.toggle("hidden",!isOff);
+  banner.classList.toggle("show",isOff);
+  if(!isOff&&typeof showLiveFloatToast==="function"&&banner.dataset.wasOff==="1"){
    banner.dataset.wasOff="0";
-   showLiveFloatToast("🟢 Reconnected to 100M Network");
+   showLiveFloatToast("🟢 Reconnected to 100m Network");
   }else if(isOff){
    banner.dataset.wasOff="1";
   }
  };
- window.addEventListener("offline",()=>setOffline(true));
- window.addEventListener("online",()=>setOffline(false));
- if(!navigator.onLine)setOffline(true);
+ window.addEventListener("offline",setOffline);
+ window.addEventListener("online",setOffline);
+ setOffline();
 })();
 
 renderProfileAchievements();
@@ -8447,6 +8469,6 @@ function getStarterExampleNotes(){
   <button type="button" class="secondary small" style="width:100%" onclick="finishOnboarding('home')">Go to Home instead</button>
  </div>
 </div>
-<div id="netStatusBanner" role="status" aria-live="polite">⚠️ Connection lost — reconnecting to 100M Network…</div>
+<div id="netStatusBanner" class="hidden" role="status" aria-live="polite">⚠️ Connection lost — reconnecting to 100m Network…</div>
 </body>
 </html>
