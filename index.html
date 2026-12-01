@@ -4852,7 +4852,10 @@ function go(id,btn){
  document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
  const activeButton=btn||document.querySelector('.bottom-nav button[data-page="'+id+'"]');
  if(activeButton){activeButton.classList.add("active");spawnNavBubbles(activeButton);}
- if(!alreadyActive)window.scrollTo(0,0);
+ if(!alreadyActive){
+  window.scrollTo(0,0);
+  if(id!=="home"&&!window.__navFromPop){try{history.pushState({p:id},"");}catch(e){}}
+ }
 }
 async function loadBlockedAccounts(){
  const box=document.getElementById("blockedAccountsList");
@@ -7109,6 +7112,7 @@ function openMiniGames(ctx){
  overlay.appendChild(panel);
  overlay.addEventListener("click",e=>{if(e.target===overlay)closeMiniGames();});
  document.body.appendChild(overlay);
+ try{history.pushState({modal:"games"},"");}catch(e){}
  renderMiniGamesPanel();
 }
 function stopAllGameTimers(){
@@ -8565,6 +8569,30 @@ function renderSeriesBarHtml(){
  if(!arcadeSeriesScore.you&&!arcadeSeriesScore.opp)return "";
  return '<div style="text-align:center"><span class="series-score-pill">🏆 Series: You '+arcadeSeriesScore.you+' – '+arcadeSeriesScore.opp+' Opp</span></div>';
 }
+
+// ---------- NATIVE ANDROID BACK BUTTON (POPSTATE) HANDLER ----------
+window.__navFromPop=false;
+window.addEventListener("popstate",()=>{
+ // 1. Close Privacy Curtain if active
+ const pc=document.getElementById("privacyCurtain");
+ if(pc&&!pc.classList.contains("hidden")){togglePrivacyCurtain(false);return;}
+ // 2. Close Global Chat Full Screen if active
+ if(document.body.classList.contains("global-fs-open")&&typeof toggleGlobalChatFullscreen==="function"){toggleGlobalChatFullscreen();return;}
+ // 3. Close open Arcade game modal
+ if(document.getElementById("miniGamesOverlay")){closeMiniGames();return;}
+ // 4. Close profile action menu / incoming popup / info modal
+ const pm=document.getElementById("profileActionMenu");if(pm){pm.remove();return;}
+ const inc=document.getElementById("incomingActionOverlay");if(inc){closeIncomingPopup();return;}
+ const im=document.querySelector(".profile-action-overlay");if(im){im.remove();return;}
+ // 5. Navigate back from Safety -> prevPageId, or any other tab -> Home
+ const cur=document.querySelector(".page.active");
+ if(cur&&cur.id&&cur.id!=="home"){
+  window.__navFromPop=true;
+  if(cur.id==="safety")goBackFromSafety();
+  else go("home");
+  window.__navFromPop=false;
+ }
+});
 </script>
 <div id="privacyCurtain" class="hidden" onclick="togglePrivacyCurtain(false)" role="dialog" aria-label="Privacy Screen">
  <div class="privacy-curtain-card">
