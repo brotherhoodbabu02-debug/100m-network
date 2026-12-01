@@ -2612,6 +2612,19 @@ body.light-mode .brand-v2 .v2-bot{color:#3F4D40!important;opacity:1!important}
 body.light-mode .brand-v2 .v2-emblem{color:#9B4A2E!important}
 body.light-mode #homeHandleText,body.light-mode #radarAnonymousHandle,body.light-mode #profileAnonymousHandle{color:#9B4A2E!important}
 body.light-mode .bento-tile .bento-sub{color:#3D493E!important;opacity:1!important}
+
+/* === 5 CORE FEATURE POLISH UPGRADES === */
+.bottom-nav button{position:relative}
+.nav-unread-dot{position:absolute;top:6px;right:calc(50% - 14px);width:8px;height:8px;border-radius:50%;background:#dc2626;border:1.5px solid var(--surface);display:none}
+.bottom-nav button.has-unread .nav-unread-dot{display:block}
+.jump-bottom-btn{display:none;margin:4px auto 0;padding:5px 12px;border-radius:999px;background:#C96F4F;color:#fff;border:none;font-size:11.5px;font-weight:700;cursor:pointer;width:auto;box-shadow:0 4px 12px rgba(201,111,79,0.32)}
+.jump-bottom-btn.show{display:inline-flex;align-items:center;gap:4px}
+.sig-timer-pill{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:rgba(201,111,79,0.16);color:#9B4A2E;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+body:not(.light-mode) .sig-timer-pill{color:#F3A683;background:rgba(201,111,79,0.24)}
+.radar-stage:not(.radar-live-on) .radar-sweep{animation:none!important;opacity:0!important}
+.ptt-button{transition:box-shadow .16s ease,transform .14s ease!important}
+.ptt-button.is-talking{box-shadow:0 0 0 10px rgba(22,163,74,0.28),0 0 0 20px rgba(22,163,74,0.12)!important;transform:scale(1.04)}
+.series-score-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(201,111,79,0.14);border:1px solid rgba(201,111,79,0.32);color:var(--text);font-size:11px;font-weight:800;margin:0 auto 6px}
 </style>
 <script type="text/javascript">
 window.addEventListener("load",function(){setTimeout(function(){
@@ -2939,6 +2952,7 @@ window.addEventListener("load",function(){setTimeout(function(){
    <p>Quiet in your ~100m zone right now? Invite nearby friends or jump into Global Chat!</p>
    <div class="empty-cta-actions">
     <button type="button" class="whatsapp-btn small" onclick="openInviteModal('radar')">📲 Invite on WhatsApp</button>
+     <button type="button" class="secondary small" onclick="quickCopyAppLink()">📋 Copy Link</button>
     <button type="button" class="secondary small" onclick="go('chats');switchChatTab('global')">💬 Global Chat</button>
    </div>
   </div>
@@ -3045,7 +3059,7 @@ window.addEventListener("load",function(){setTimeout(function(){
    <div id="signalActiveView" class="hidden" style="margin-top:12px">
     <div class="tile" style="margin-top:0">
      <div class="signal-top">
-      <div><strong id="signalPartnerName" style="color:var(--cyan)">Connected</strong><p id="signalRoomNote" class="comment-note" style="margin-top:2px">Anonymous global 1-on-1 session</p></div>
+      <div><strong id="signalPartnerName" style="color:var(--cyan)">Connected</strong><span id="signalSessionTimer" class="sig-timer-pill">00:00</span><p id="signalRoomNote" class="comment-note" style="margin-top:2px">Anonymous global 1-on-1 session</p></div>
       <div class="signal-actions" style="margin-top:0">
        <button type="button" class="secondary small" onclick="nextSignalMatch()">Next</button>
        <button type="button" class="danger small" onclick="skipAndBlockSignal()" title="Block &amp; jump to next match">🛡️ Skip &amp; Block</button>
@@ -3053,7 +3067,7 @@ window.addEventListener("load",function(){setTimeout(function(){
       </div>
      </div>
     </div>
-    <div id="signalMessages" class="signal-messages"><div class="empty">Signal locked! Say hello.</div></div>
+    <div id="signalMessages" class="signal-messages" onscroll="checkScrollBottomBtn('signalMessages','sigJumpBtn')"><div class="empty">Signal locked! Say hello.</div></div><div style="text-align:center"><button type="button" id="sigJumpBtn" class="jump-bottom-btn" onclick="jumpChatToBottom('signalMessages','sigJumpBtn')">↓ New Messages</button></div>
     <div id="signalTypingStatus" class="typing-slot" aria-live="polite"></div>
     <div id="signalReplyPreview" class="tile hidden"><div class="row"><div style="flex:1"><strong id="signalReplyName">Replying</strong><p id="signalReplyText" class="comment-note"></p></div><button class="secondary small fit" onclick="cancelSignalReply()">Cancel</button></div></div>
     <div id="signalIcebreakers" class="icebreaker-row" aria-label="Quick icebreakers">
@@ -3092,8 +3106,8 @@ window.addEventListener("load",function(){setTimeout(function(){
      <p id="globalChatStatus" class="message muted">Connecting to Global Chat...</p>
      <div class="global-online-wrap"><p class="comment-note">Online members</p><div id="globalOnlineMembers" class="global-online-list"><span class="muted">Loading...</span></div></div>
      <div id="globalTypingStatus" class="typing-slot" aria-live="polite"></div>
-     <div id="globalChatMessages" class="global-chat-messages"><div class="sk-wrap" aria-label="Loading messages"><div class="sk-line w-60"></div><div class="sk-line tall"></div><div class="sk-line w-45"></div><span style="font-size:11px;color:var(--muted)">Loading messages...</span></div></div>
-     <div id="globalReplyPreview" class="tile hidden"><div class="row"><div style="flex:1"><strong id="globalReplyName">Replying</strong><p id="globalReplyText" class="comment-note"></p></div><button class="secondary small fit" onclick="cancelGlobalReply()">Cancel</button></div></div>
+     <div id="globalChatMessages" class="global-chat-messages" onscroll="checkScrollBottomBtn('globalChatMessages','globJumpBtn')"><div class="sk-wrap" aria-label="Loading messages"><div class="sk-line w-60"></div><div class="sk-line tall"></div><div class="sk-line w-45"></div><span style="font-size:11px;color:var(--muted)">Loading messages...</span></div></div>
+     <div style="text-align:center"><button type="button" id="globJumpBtn" class="jump-bottom-btn" onclick="jumpChatToBottom('globalChatMessages','globJumpBtn')">↓ New Messages</button></div><div id="globalReplyPreview" class="tile hidden"><div class="row"><div style="flex:1"><strong id="globalReplyName">Replying</strong><p id="globalReplyText" class="comment-note"></p></div><button class="secondary small fit" onclick="cancelGlobalReply()">Cancel</button></div></div>
      <div class="global-chat-input"><textarea id="globalMessageInput" maxlength="500" placeholder="Write a message to everyone..." oninput="handleGlobalTyping()"></textarea><button class="primary" style="width:auto;margin:0" id="globalSendButton" onclick="sendGlobalMessage()" aria-label="Send message"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2" fill="#ffffff" stroke="#ffffff"/></svg></button></div>
      <p class="comment-note global-fs-hide">Messages are shared with all signed-in members. Messages older than 24 hours are automatically deleted.</p>
     </div>
@@ -3217,7 +3231,7 @@ window.addEventListener("load",function(){setTimeout(function(){
  <button type="button" class="active" data-page="home" onclick="go('home',this)" aria-label="Home"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><small>Home</small></button>
  <button type="button" data-page="radar" onclick="go('radar',this)" aria-label="Radar"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></svg></span><small>Radar</small></button>
  <button type="button" class="nav-mic" data-page="walkie" onclick="go('walkie',this)" aria-label="Walkie-Talkie"><span class="nav-mic-icon"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><small>Talk</small></button>
- <button type="button" data-page="chats" onclick="go('chats',this)" aria-label="Chats"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg></span><small>Chats</small></button>
+ <button type="button" id="navChatsBtn" data-page="chats" onclick="clearChatsUnread();go('chats',this)" aria-label="Chats"><span class="nav-unread-dot" aria-hidden="true"></span><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg></span><small>Chats</small></button>
  <button type="button" data-page="profile" onclick="go('profile',this)" aria-label="Profile"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><small>Profile</small></button>
 </nav></div>
 
@@ -4301,6 +4315,7 @@ async function setRadarStatus(isOnline){
    await publishRadarPresence();
    if(usedZone)startRadarGeoWatch();
    radarIsOn=true;
+   const _rs=document.getElementById("liveMembersList");if(_rs)_rs.classList.add("radar-live-on");
    const name=document.getElementById("radarAnonymousHandle");
    if(name)name.textContent=handle;
    updateRadarStatusUI(true,usedZone?"100m Radar is LIVE. Only an anonymous ~100m zone hash is used — exact location & distance are never shared.":"Radar is LIVE (opt-in mode — GPS is blocked in preview; ~100m zone activates automatically on your live HTTPS site).");
@@ -4313,6 +4328,7 @@ async function setRadarStatus(isOnline){
    await publicRef.onDisconnect().cancel();
    await publicRef.remove();
    radarIsOn=false;
+   const _rs2=document.getElementById("liveMembersList");if(_rs2)_rs2.classList.remove("radar-live-on");
    updateRadarStatusUI(false,"100m Radar is OFF. Your anonymous zone status has been removed.");
    const roomStatus=document.getElementById("nearbyRoomStatus");if(roomStatus)roomStatus.textContent="Radar is OFF. You left the shared chat.";
   }
@@ -5012,6 +5028,7 @@ function startVoiceLevelMeter(stream){
    let sum=0;for(let i=0;i<data.length;i++)sum+=data[i];
    const avg=sum/data.length;
    const isSpeaking=!liveVoiceMuted&&avg>18;
+   const _pb=document.getElementById("pttButton");if(_pb)_pb.classList.toggle("is-talking",isSpeaking);
    if(isSpeaking!==voiceLastSpeaking||isSpeaking){
     voiceLastSpeaking=isSpeaking;
     rtdb.ref("nearbyChat/members/"+currentUser.uid).update({
@@ -5025,6 +5042,7 @@ function startVoiceLevelMeter(stream){
 function stopVoiceLevelMeter(){
  if(voiceMeterTimer){clearInterval(voiceMeterTimer);voiceMeterTimer=null;}
  voiceLastSpeaking=false;
+ const _pb=document.getElementById("pttButton");if(_pb)_pb.classList.remove("is-talking");
 }
 function updateLiveVoiceControlsUI(){
  const joinBtn=document.getElementById("pttJoinButton"),ctrl=document.getElementById("liveVoiceControls"),micBtn=document.getElementById("pttButton"),hint=document.getElementById("voiceMuteHint");
@@ -5314,7 +5332,7 @@ async function startSignalMatch(){
    if(nameEl)nameEl.textContent="Connected to "+match.handle;
    if(noteEl)noteEl.textContent="Preview 1-on-1 · "+selectedSignalLang+" · "+selectedSignalVibe;if(typeof unlockAchievement==="function")unlockAchievement("first_signal");
    demoSignalMsgs=[{id:"ds0",uid:match.uid,handle:match.handle,text:"Hey! Signal locked. Say hi or tap Next to test matching!",createdAt:Date.now()}];
-   setSignalUI("matched","");playMatchChime();demoRenderSignalMsgs();
+   setSignalUI("matched","");playMatchChime();startSignalSessionTimer();demoRenderSignalMsgs();
   },1200);
   return;
  }
@@ -5404,7 +5422,7 @@ async function enterSignalRoom(roomId,partnerUid,partnerHandle){
  if(nameEl)nameEl.textContent="Connected to "+partnerHandle;
  if(noteEl)noteEl.textContent="Global 1-on-1 · "+selectedSignalLang+" · "+selectedSignalVibe;if(typeof unlockAchievement==="function")unlockAchievement("first_signal");
  if(box){box.innerHTML="";const em=document.createElement("div");em.className="empty";em.textContent="Signal locked with "+partnerHandle+"! Say hello.";box.appendChild(em);}
- setSignalUI("matched","");
+ setSignalUI("matched","");startSignalSessionTimer();
  const myOnlineRef=rtdb.ref("globalChat/signalRooms/"+roomId+"/online/"+currentUser.uid);
  try{await myOnlineRef.onDisconnect().remove();await myOnlineRef.set(true);}catch(e){}
  signalRoomOnlineRef=rtdb.ref("globalChat/signalRooms/"+roomId+"/online/"+partnerUid);
@@ -5505,6 +5523,7 @@ async function stopSignalMatch(silent=false){
    }
   }catch(e){}
  }
+ stopSignalSessionTimer();
  renderTypingIndicator(document.getElementById("signalTypingStatus"),0);
  setSignalUI("idle",silent?"":"Signal session ended.");
 }
@@ -6131,7 +6150,7 @@ function handleIncomingMpMove(parts){
    playHopPop(2);
    aniState.msg="⚡ "+liveMp.peerName+" passed ("+aniState.oppLeft+"/30 left) — YOUR TURN!";
   }else if(act==="win"){
-   aniState.over=true;aniState.winner="opp";aniState.revealGuessIdx=Number(val);
+   aniState.over=true;aniState.winner="opp";recordSeriesWin("opp");aniState.revealGuessIdx=Number(val);
    const myA=GW_ANIMALS[aniState.mySecret];
    playMatchChime();
    aniState.msg="😅 "+liveMp.peerName+" guessed your "+(myA?myA.emoji+" "+myA.name:"animal")+" and won!";
@@ -6278,6 +6297,7 @@ function initDirectCallInbox(){
    return;
   }
   if(cid.startsWith("cinv_")){
+   markChatsUnreadIfAway();
    const mode=cid.split("_")[1]||"private";
    showIncomingChatInvitePopup(inv.from,fromName,mode);
    return;
@@ -7345,7 +7365,7 @@ function renderMiniGamesPanel(){
    '<button type="button" class="secondary small fit" onclick="switchMiniGameTab(\'lobby\')">← Games</button>'+
    '<strong style="font-size:15px;text-align:center">'+(gameTitles[miniGameTab]||"100m Arcade")+'</strong>'+
    '<button type="button" class="modal-close-x fit" onclick="closeMiniGames()" aria-label="Close games"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'+
-  '</div>'+renderGameOverCardHtml()+bodyHtml+
+  '</div>'+renderSeriesBarHtml()+renderGameOverCardHtml()+bodyHtml+
    '<div id="inGameBanterToast"></div>'+
    '<div class="banter-bar" aria-label="Quick game reactions">'+
     '<button type="button" class="banter-chip" onclick="sendGameBanter(\'😂 Lucky Roll!\')">😂 Lucky Roll!</button>'+
@@ -8096,6 +8116,7 @@ function fmReset(seedVal){
 }
 function fmTap(idx){
  if(fmState.over||fmState.flashIdx!==-1)return;
+ hapticTap(12);
  const picked=fmState.grid[idx];
  if(picked===fmState.matchIcon){
   if(fmBotTimer){clearTimeout(fmBotTimer);fmBotTimer=null;}
@@ -8197,6 +8218,7 @@ function aniReset(){
 }
 function gwTapCard(idx){
  if(aniState.over)return;
+ hapticTap(12);
  if(aniState.phase==="pick"){
   aniState.mySecret=idx;
   const a=GW_ANIMALS[idx];
@@ -8298,7 +8320,7 @@ function gwFinalizeGuess(idx){
  aniState.guessMode=false;aniState.revealGuessIdx=idx;
  const ok=(idx===aniState.oppSecret);
  if(ok){
-  aniState.over=true;aniState.winner="you";playMatchChime();
+  aniState.over=true;aniState.winner="you";recordSeriesWin("you");hapticTap([20,40,30]);playMatchChime();
   aniState.msg="🎉 YOU WIN! You guessed "+GW_ANIMALS[idx].emoji+" "+GW_ANIMALS[idx].name+"!";
   if(isRealMp())sendMpMove("animal","win_"+idx);
  }else{
@@ -8468,6 +8490,73 @@ function syncAgeConsentGate(){
  if(gBtn)gBtn.disabled=blocked;
 }
 syncAgeConsentGate();
+
+// ---------- 5 CORE POLISH HELPERS (UNREAD DOT, SCROLL PILL, SIGNAL TIMER, COPY LINK, HAPTICS & SERIES SCORE) ----------
+let signalSessTimer=null,signalSessSecs=0;
+let arcadeSeriesScore={you:0,opp:0};
+
+function hapticTap(pattern){
+ try{if(navigator.vibrate)navigator.vibrate(pattern||12);}catch(e){}
+}
+function markChatsUnreadIfAway(){
+ const chatsActive=document.getElementById("chats")?.classList.contains("active");
+ if(!chatsActive){
+  const btn=document.getElementById("navChatsBtn");
+  if(btn)btn.classList.add("has-unread");
+ }
+}
+function clearChatsUnread(){
+ const btn=document.getElementById("navChatsBtn");
+ if(btn)btn.classList.remove("has-unread");
+}
+function checkScrollBottomBtn(boxId,btnId){
+ const box=document.getElementById(boxId),btn=document.getElementById(btnId);
+ if(!box||!btn)return;
+ const distFromBottom=box.scrollHeight-box.scrollTop-box.clientHeight;
+ btn.classList.toggle("show",distFromBottom>120);
+}
+function jumpChatToBottom(boxId,btnId){
+ const box=document.getElementById(boxId),btn=document.getElementById(btnId);
+ if(box)box.scrollTo({top:box.scrollHeight,behavior:"smooth"});
+ if(btn)btn.classList.remove("show");
+}
+function startSignalSessionTimer(){
+ stopSignalSessionTimer();
+ signalSessSecs=0;
+ const el=document.getElementById("signalSessionTimer");
+ if(el)el.textContent="00:00";
+ signalSessTimer=setInterval(()=>{
+  signalSessSecs++;
+  const m=String(Math.floor(signalSessSecs/60)).padStart(2,"0");
+  const s=String(signalSessSecs%60).padStart(2,"0");
+  const tEl=document.getElementById("signalSessionTimer");
+  if(tEl)tEl.textContent=m+":"+s;
+ },1000);
+}
+function stopSignalSessionTimer(){
+ if(signalSessTimer){clearInterval(signalSessTimer);signalSessTimer=null;}
+ signalSessSecs=0;
+ const el=document.getElementById("signalSessionTimer");
+ if(el)el.textContent="00:00";
+}
+async function quickCopyAppLink(){
+ const url="https://100m-network.vercel.app/";
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(url);
+  hapticTap(15);
+  showLiveFloatToast("📋 Link copied! Share with friends anywhere.");
+ }catch(e){
+  openInviteModal("radar");
+ }
+}
+function recordSeriesWin(who){
+ if(who==="you")arcadeSeriesScore.you++;
+ else if(who==="opp")arcadeSeriesScore.opp++;
+}
+function renderSeriesBarHtml(){
+ if(!arcadeSeriesScore.you&&!arcadeSeriesScore.opp)return "";
+ return '<div style="text-align:center"><span class="series-score-pill">🏆 Series: You '+arcadeSeriesScore.you+' – '+arcadeSeriesScore.opp+' Opp</span></div>';
+}
 </script>
 <div id="privacyCurtain" class="hidden" onclick="togglePrivacyCurtain(false)" role="dialog" aria-label="Privacy Screen">
  <div class="privacy-curtain-card">
