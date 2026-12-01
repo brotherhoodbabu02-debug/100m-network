@@ -2654,6 +2654,74 @@ body:not(.light-mode) #nearbyRoomMessageInput::placeholder,
 body:not(.light-mode) .global-chat-input textarea::placeholder{
  color:#AEB6BE!important;opacity:1!important;
 }
+
+/* === WHATSAPP / TELEGRAM / INSTAGRAM REAL CHATTING FEEL === */
+.signal-messages,.global-chat-messages,#privateMessages,#nearbyRoomMessages{
+ background:#EFECE3!important;
+ border:1px solid rgba(46,58,47,0.12)!important;
+ border-radius:18px!important;
+ padding:12px 10px!important;
+ min-height:270px!important;
+ display:flex!important;flex-direction:column!important;gap:8px!important;
+ scroll-behavior:smooth;
+}
+body:not(.light-mode) .signal-messages,
+body:not(.light-mode) .global-chat-messages,
+body:not(.light-mode) #privateMessages,
+body:not(.light-mode) #nearbyRoomMessages{
+ background:#101511!important;
+ border-color:rgba(248,246,238,0.09)!important;
+}
+.msg-row{display:flex!important;align-items:flex-end!important;gap:7px!important;animation:msgPopIn .16s ease-out}
+.msg-row.mine{justify-content:flex-end!important}
+@keyframes msgPopIn{from{opacity:0;transform:translateY(6px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.chat-msg{
+ max-width:80%!important;
+ padding:9px 13px 7px!important;
+ border-radius:18px 18px 18px 4px!important;
+ background:#FFFFFF!important;
+ color:#1F2920!important;
+ border:1px solid rgba(46,58,47,0.10)!important;
+ box-shadow:0 1px 2px rgba(0,0,0,0.06)!important;
+ font-size:14.5px!important;line-height:1.42!important;
+ word-wrap:break-word;
+}
+body:not(.light-mode) .chat-msg{
+ background:#1E2720!important;
+ color:#F4F2EA!important;
+ border-color:rgba(255,255,255,0.08)!important;
+}
+.chat-msg.mine{
+ background:#C96F4F!important;
+ color:#FFFFFF!important;
+ border:none!important;
+ border-radius:18px 18px 4px 18px!important;
+ box-shadow:0 2px 6px rgba(201,111,79,0.28)!important;
+}
+.chat-msg small{
+ display:block!important;text-align:right!important;
+ font-size:10px!important;margin-top:3px!important;
+ opacity:0.72!important;color:inherit!important;
+}
+.chat-msg.mine small::after{content:" ✓✓";font-weight:700;letter-spacing:-1px}
+.chat-msg .comment-note{
+ background:rgba(0,0,0,0.07)!important;border-left:2.5px solid #C96F4F!important;
+ padding:4px 8px!important;border-radius:6px!important;margin:0 0 5px!important;font-size:11.5px!important;
+}
+.chat-msg.mine .comment-note{background:rgba(255,255,255,0.18)!important;border-left-color:#fff!important;color:#fff!important}
+
+.wa-bar,.global-chat-input{
+ display:flex!important;align-items:flex-end!important;gap:8px!important;
+ margin-top:8px!important;padding:4px 0 2px!important;
+}
+.wa-send-fab,#globalSendButton{
+ width:44px!important;height:44px!important;min-width:44px!important;
+ border-radius:50%!important;padding:0!important;margin:0!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex-shrink:0!important;
+}
+.wa-send-fab:active,#globalSendButton:active{transform:scale(0.92)}
 </style>
 <script type="text/javascript">
 window.addEventListener("load",function(){setTimeout(function(){
@@ -2986,7 +3054,7 @@ window.addEventListener("load",function(){setTimeout(function(){
    </div>
   </div>
  </div>
- <div class="card" id="nearbyRoomCard"><h3>Shared Radar Chat</h3><p id="nearbyRoomStatus" class="message muted">Turn Radar ON to join the shared group chat.</p><div id="nearbyRoomActive" class="hidden"><div class="tile"><strong style="color:var(--cyan)">● Online in Room</strong><p id="nearbyRoomMemberCount">0 members online</p><div id="nearbyRoomMembers" class="chat-list"></div></div><div id="nearbyTypingStatus" class="typing-slot" aria-live="polite"></div><div id="nearbyRoomMessages" class="chat-list"><div class="empty">No messages yet. Start a respectful conversation.</div></div><div id="nearbyReplyPreview" class="tile hidden"><div class="row"><div style="flex:1"><strong id="nearbyReplyName">Replying</strong><p id="nearbyReplyText" class="comment-note"></p></div><button class="secondary small fit" onclick="cancelNearbyReply()">Cancel</button></div></div><textarea id="nearbyRoomMessageInput" maxlength="500" placeholder="Write a group message..." oninput="handleNearbyTyping()"></textarea><button class="primary" id="sendNearbyRoomButton" onclick="sendNearbyRoomMessage()">Send to group</button><p class="comment-note">Long-press for reactions/edit/delete · swipe right to reply · auto-deletes after 24h.</p></div></div>
+ <div class="card" id="nearbyRoomCard"><h3>Shared Radar Chat</h3><p id="nearbyRoomStatus" class="message muted">Turn Radar ON to join the shared group chat.</p><div id="nearbyRoomActive" class="hidden"><div class="tile"><strong style="color:var(--cyan)">● Online in Room</strong><p id="nearbyRoomMemberCount">0 members online</p><div id="nearbyRoomMembers" class="chat-list"></div></div><div id="nearbyTypingStatus" class="typing-slot" aria-live="polite"></div><div id="nearbyRoomMessages" class="chat-list"><div class="empty">No messages yet. Start a respectful conversation.</div></div><div id="nearbyReplyPreview" class="tile hidden"><div class="row"><div style="flex:1"><strong id="nearbyReplyName">Replying</strong><p id="nearbyReplyText" class="comment-note"></p></div><button class="secondary small fit" onclick="cancelNearbyReply()">Cancel</button></div></div><div class="global-chat-input wa-bar"><textarea id="nearbyRoomMessageInput" maxlength="500" placeholder="Message group..." oninput="handleNearbyTyping()"></textarea><button type="button" class="primary wa-send-fab" id="sendNearbyRoomButton" onclick="sendNearbyRoomMessage()" aria-label="Send to group"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/></svg></button></div><p class="comment-note">Long-press for reactions/edit/delete · swipe right to reply · auto-deletes after 24h.</p></div></div>
 </section>
 
 <section class="page" id="walkie">
@@ -3107,7 +3175,7 @@ window.addEventListener("load",function(){setTimeout(function(){
     </div>
     <div class="global-chat-input">
      <textarea id="signalMessageInput" maxlength="500" placeholder="Message..." oninput="handleGlobalTyping()"></textarea>
-     <button type="button" class="primary" style="width:auto;margin:0;padding:12px 16px" id="signalSendBtn" onclick="sendSignalMessage()">Send</button>
+     <button type="button" class="primary wa-send-fab" id="signalSendBtn" onclick="sendSignalMessage()" aria-label="Send message"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/></svg></button>
     </div>
     <div id="signalVibeBadges" class="vibe-badge-strip">
      <span class="vibe-badge-label">Send Vibe Badge:</span>
@@ -3158,8 +3226,10 @@ window.addEventListener("load",function(){setTimeout(function(){
    <div class="card"><div class="row" style="align-items:center;justify-content:space-between;margin-bottom:8px"><h3 id="activeChatTitle" style="margin:0">Select a conversation</h3><div class="fit" style="display:flex;gap:6px"><button type="button" id="privateGameBtn" class="game-btn small fit hidden" onclick="openMiniGames('private')">🎮 Games</button><button type="button" id="privateCallBtn" class="call-btn small fit hidden" onclick="startDirectCallFromPrivate()">📞 Call</button></div></div>
     <div id="privateMessages" class="chat-list"><div class="empty">Your private messages will appear here.</div></div>
     <div id="privateReplyPreview" class="tile hidden"><div class="row"><div style="flex:1"><strong id="privateReplyName">Replying</strong><p id="privateReplyText" class="comment-note"></p></div><button class="secondary small fit" onclick="cancelPrivateReply()">Cancel</button></div></div>
-    <textarea id="privateMessageInput" maxlength="2000" placeholder="Write a message..."></textarea>
-    <button class="primary" id="sendPrivateButton" onclick="sendPrivateMessage()" disabled>Send message</button>
+    <div class="global-chat-input wa-bar">
+     <textarea id="privateMessageInput" maxlength="2000" placeholder="Message..."></textarea>
+     <button type="button" class="primary wa-send-fab" id="sendPrivateButton" onclick="sendPrivateMessage()" aria-label="Send message" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/></svg></button>
+    </div>
     <p class="message muted">Private messages are visible only to you and the other person.</p>
    </div>
   </div>
