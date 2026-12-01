@@ -3138,7 +3138,11 @@ window.addEventListener("load",function(){setTimeout(function(){
 </section>
 
 <section class="page" id="safety">
- <h2>Safety</h2><p class="sub">Report spam, harassment or unsafe behaviour.</p>
+ <div class="row" style="align-items:center;gap:10px;margin-bottom:4px">
+  <button type="button" class="secondary small fit" style="margin:0;width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:18px;border-radius:12px" onclick="goBackFromSafety()" aria-label="Go back">←</button>
+  <h2 style="margin:0">Safety</h2>
+ </div>
+ <p class="sub">Report spam, harassment or unsafe behaviour.</p>
  <div class="card"><h3>Report a concern</h3><p class="sub" style="margin:7px 0">Do not include private information in your report.</p>
  <select id="reportReason"><option>Spam</option><option>Harassment</option><option>Bullying</option><option>Unsafe content</option><option>Impersonation</option><option>Other concern</option></select>
  <textarea id="reportDetails" maxlength="180" placeholder="Optional details (do not include private information)"></textarea>
@@ -4836,7 +4840,11 @@ function spawnNavBubbles(btn){
  });
 }
 
+let prevPageId="home";
+function goBackFromSafety(){go(prevPageId&&prevPageId!=="safety"?prevPageId:"home");}
 function go(id,btn){
+ const curActive=document.querySelector(".page.active");
+ if(curActive&&curActive.id&&curActive.id!==id&&curActive.id!=="safety"){prevPageId=curActive.id;}
  const target=document.getElementById(id);
  const alreadyActive=!!(target&&target.classList.contains("active"));
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
