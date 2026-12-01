@@ -2838,7 +2838,7 @@ window.addEventListener("load",function(){setTimeout(function(){
     <h3 style="margin:0">📌 24h Drop Notes</h3>
     <p class="sub" style="margin:3px 0 0">Leave a 24h note for the next explorer.</p>
    </div>
-   <span id="dropNotesCount" class="live-count">0 notes</span>
+   <span id="dropNotesCount" class="live-count">Live feed</span>
   </div>
   <div class="note-tag-row" role="group" aria-label="Note tag">
    <button type="button" class="note-tag-btn active" data-note-tag="Thought" onclick="selectNoteTag(this)">💭 Thought</button>
@@ -2896,7 +2896,7 @@ window.addEventListener("load",function(){setTimeout(function(){
   </div>
   <p id="radarStatusText" class="message muted">Radar is OFF.</p>
  </div>
- <div class="card"><div class="row" style="align-items:center;justify-content:space-between"><h3 style="margin:0">LIVE Network <span id="liveMemberCount" class="live-count">0 online</span></h3><button class="secondary small fit" id="refreshRadarButton" onclick="refreshRadarList()">Refresh</button></div><p id="radarRefreshTime" class="message muted" style="margin:6px 0">Waiting for live updates…</p><div id="liveMembersList" class="radar-stage"><div class="radar-center">RADAR</div><div class="radar-empty">Sign in and turn Radar ON to see online profiles.</div></div>
+ <div class="card"><div class="row" style="align-items:center;justify-content:space-between"><h3 style="margin:0">LIVE Network <span id="liveMemberCount" class="live-count">8 PM Live Hour</span></h3><button class="secondary small fit" id="refreshRadarButton" onclick="refreshRadarList()">Refresh</button></div><p id="radarRefreshTime" class="message muted" style="margin:6px 0">Waiting for live updates…</p><div id="liveMembersList" class="radar-stage"><div class="radar-center">RADAR</div><div class="radar-empty">Sign in and turn Radar ON to see online profiles.</div></div>
   <div id="radarEmptyCta" class="empty-cta-box hidden">
    <p>Quiet in your ~100m zone right now? Invite nearby friends or jump into Global Chat!</p>
    <div class="empty-cta-actions">
@@ -3050,7 +3050,7 @@ window.addEventListener("load",function(){setTimeout(function(){
    <div class="card global-chat-layout" id="globalchat">
     <div class="row" style="align-items:center;justify-content:space-between;gap:8px"><h2 style="margin:0">100m Global Chat</h2><button type="button" id="globalFsBtn" class="secondary small fit" onclick="toggleGlobalChatFullscreen()" aria-label="Toggle Global Chat Full Screen">⛶ Full Screen</button></div><p class="sub">One shared live room for the 100m community. Only anonymous handles are shown.</p>
     <div class="global-chat-layout">
-     <div class="global-chat-header"><h3>● Global Room</h3><span id="globalOnlineCount" class="live-count">0 online</span></div>
+     <div class="global-chat-header"><h3>● Global Room</h3><span id="globalOnlineCount" class="live-count">8 PM Live Hour</span></div>
      <p id="globalChatStatus" class="message muted">Connecting to Global Chat...</p>
      <div class="global-online-wrap"><p class="comment-note">Online members</p><div id="globalOnlineMembers" class="global-online-list"><span class="muted">Loading...</span></div></div>
      <div id="globalTypingStatus" class="typing-slot" aria-live="polite"></div>
@@ -3389,7 +3389,7 @@ function resetDemoState(){
 function demoRenderRadarStage(){
  const box=document.getElementById("liveMembersList"),count=document.getElementById("liveMemberCount"),refreshed=document.getElementById("radarRefreshTime");
  const members=DEMO_EXPLORERS.filter(m=>!blockedUids.has(m.uid));
- if(count)count.textContent=(radarIsOn?members.length:0)+" in ~100m zone (Preview)";
+ if(count)count.textContent=(radarIsOn&&members.length>0)?(members.length+" in ~100m zone (Preview)"):"8 PM Live Hour";
  if(refreshed)refreshed.textContent="Preview ~100m zone · updated "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
  if(!box)return;
  box.innerHTML='<div class="radar-center">100M</div><div class="radar-sweep"></div>';
@@ -4174,7 +4174,7 @@ function renderRadarMembers(snapshot){
    members.push({uid:child.key,username:String(data.anonymousHandle||"Explorer")});
   }
  });
- if(count)count.textContent=members.length+" in ~100m zone";
+ if(count)count.textContent=members.length>0?(members.length+" in ~100m zone"):"8 PM Live Hour";
  const refreshed=document.getElementById("radarRefreshTime");
  if(refreshed)refreshed.textContent="Privacy-safe ~100m zone · updated "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
  if(!box)return;
@@ -4182,10 +4182,15 @@ function renderRadarMembers(snapshot){
  if(!members.length){
   const empty=document.createElement("div");empty.className="radar-empty";
   empty.textContent=!myRadarZone
-   ?"Turn ON Radar to check for opted-in members in your ~100m zone."
-   :"No other opted-in members in your ~100m zone right now.";
+   ?"Turn ON Radar to scan nearby — "+getLiveHourCountdownText()
+   :"Quiet nearby right now · "+getLiveHourCountdownText();
   box.appendChild(empty);
-  const cta=document.getElementById("radarEmptyCta");if(cta)cta.classList.remove("hidden");
+  const cta=document.getElementById("radarEmptyCta");
+  if(cta){
+   cta.classList.remove("hidden");
+   const p=cta.querySelector("p");
+   if(p)p.textContent=getLiveHourCountdownText()+" — invite friends nearby or join Global Chat!";
+  }
   return;
  }
  const ctaHide=document.getElementById("radarEmptyCta");if(ctaHide)ctaHide.classList.add("hidden");
@@ -4631,7 +4636,10 @@ async function startGlobalChat(){
    const box=document.getElementById("globalOnlineMembers"),count=document.getElementById("globalOnlineCount");if(!box)return;
    box.innerHTML="";let total=0;
    snap.forEach(child=>{const d=child.val()||{};if(d.online===true&&!blockedUids.has(child.key)){total++;const chip=document.createElement("button");chip.type="button";chip.className="global-online-chip";chip.textContent=String(d.handle||"Explorer");attachProfileAction(chip,child.key,d.handle||"Explorer");box.appendChild(chip)}});
-   if(count)count.textContent=total+" online";if(!total)box.textContent="No members online yet.";
+   if(count)count.textContent=total>0?(total+" online"):"8 PM Live Hour";
+   if(!total){
+    box.innerHTML='<div class="empty-cta-box" style="width:100%;margin:4px 0"><p style="margin:0 0 6px">'+getLiveHourCountdownText()+'</p><button type="button" class="whatsapp-btn small" onclick="openInviteModal(\'global\')">📲 Invite on WhatsApp</button></div>';
+   }
   };
   globalMembersRef.on("value",globalMembersListener,()=>{});
  }catch(e){
@@ -5605,15 +5613,22 @@ function renderDropNotes(){
  if(!box)return;
  const cutoff=Date.now()-24*60*60*1000;
  const list=dropNotesCache.filter(n=>Number(n.createdAt)>=cutoff).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
- if(cnt)cnt.textContent=list.length+" note"+(list.length===1?"":"s");
- if(typeof renderCommunityTrends==="function")renderCommunityTrends(list);
+ const isExampleOnly=!list.length;
+ const displayList=isExampleOnly?getStarterExampleNotes():list;
+ if(cnt)cnt.textContent=isExampleOnly?"3 Examples":(list.length+" note"+(list.length===1?"":"s"));
+ if(typeof renderCommunityTrends==="function")renderCommunityTrends(displayList);
  box.innerHTML="";
- if(!list.length){box.innerHTML='<div class="empty">No 24h notes yet. Be the first to drop a note!</div>';return;}
- list.forEach(n=>{
+ if(isExampleOnly){
+  const banner=document.createElement("div");banner.className="empty-cta-box";banner.style.marginBottom="8px";
+  banner.innerHTML='<p style="margin:0 0 6px"><strong>'+getLiveHourCountdownText()+'</strong> · Be the first to drop a real 24h note or poll!</p><button type="button" class="whatsapp-btn small" onclick="openInviteModal(\'home\')">📲 Invite on WhatsApp</button>';
+  box.appendChild(banner);
+ }
+ displayList.forEach(n=>{
   const card=document.createElement("div");card.className="drop-note-item";
   const head=document.createElement("div");head.className="drop-note-head";
   const left=document.createElement("span");
-  left.innerHTML='<span class="drop-note-tag">#'+String(n.tag||"Thought").replace(/</g,"&lt;")+'</span> · '+String(n.handle||"Explorer").replace(/</g,"&lt;");
+  const exBadge=n.isExample?' <span class="drop-note-tag" style="background:rgba(107,127,91,0.18);color:var(--text)">Example</span>':'';
+  left.innerHTML='<span class="drop-note-tag">#'+String(n.tag||"Thought").replace(/</g,"&lt;")+'</span>'+exBadge+' · '+String(n.handle||"Explorer").replace(/</g,"&lt;");
   const agoMin=Math.max(1,Math.round((Date.now()-Number(n.createdAt||Date.now()))/60000));
   const timeTxt=agoMin<60?(agoMin+"m ago"):(Math.floor(agoMin/60)+"h ago");
   const right=document.createElement("span");right.textContent=timeTxt;
@@ -8379,6 +8394,26 @@ function armLoadingGuard(elId,stillSubstr,retryFnName,errLabel){
    el.innerHTML='<div class="empty">⚠️ '+String(errLabel||"Connection slow").replace(/</g,"&lt;")+'<div style="margin-top:8px"><button type="button" class="secondary small fit" onclick="'+retryFnName+'()">🔄 Retry</button></div></div>';
   }
  },8500);
+}
+
+// ---------- FRIENDLY EMPTY STATES: 8 PM IST COUNTDOWN & 3 EXAMPLE STARTER NOTES ----------
+function getLiveHourCountdownText(){
+ const now=new Date();
+ const ist=new Date(now.getTime()+((now.getTimezoneOffset()+330)*60000));
+ const h=ist.getHours(),m=ist.getMinutes();
+ if(h===20)return "🔥 Live Hour is LIVE now (8–9 PM IST)!";
+ let minsLeft=(20*60)-(h*60+m);
+ if(minsLeft<=0)minsLeft+=24*60;
+ const hrs=Math.floor(minsLeft/60),mins=minsLeft%60;
+ return "Live Hour starts at 8 PM IST (in "+hrs+"h "+mins+"m)";
+}
+function getStarterExampleNotes(){
+ const now=Date.now();
+ return [
+  {id:"ex_1",isExample:true,handle:"SpicyPotato",tag:"Question",text:"Evening break debate — what keeps you going today?",createdAt:now-900000,votes:4,voted:false,poll:{opt1:"Hot Chai ☕",opt2:"Cold Coffee 🧋",v1:8,v2:5,myChoice:0}},
+  {id:"ex_2",isExample:true,handle:"ChillPenguin",tag:"Hot Take",text:"Ultimate weekend dinner showdown 👇",createdAt:now-1800000,votes:3,voted:false,poll:{opt1:"Biryani 🍛",opt2:"Shawarma 🌯",v1:11,v2:4,myChoice:0}},
+  {id:"ex_3",isExample:true,handle:"VelvetLotus",tag:"Confess",text:"Love that nobody sees my real name or GPS here — super chill place to hang out at 8 PM IST 🌸",createdAt:now-2700000,votes:5,voted:false}
+ ];
 }
 </script>
 <div id="privacyCurtain" class="hidden" onclick="togglePrivacyCurtain(false)" role="dialog" aria-label="Privacy Screen">
