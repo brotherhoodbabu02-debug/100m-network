@@ -2766,6 +2766,161 @@ body.light-mode .bomb-cell{background:#EFECE3}
 .bomb-cell:active{transform:scale(0.92)}
 .bomb-cell.safe{background:rgba(22,163,74,0.18)!important;border-color:#16a34a!important}
 .bomb-cell.boom{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important;animation:crocSnap .35s ease}
+
+/* === PREMIUM STUDIO GAME ARENA (LUXURY TACTILE OVERHAUL FOR ALL GAMES) === */
+.games-modal-panel{
+ background:linear-gradient(180deg,#FAF8F2 0%,#F2EFE6 100%)!important;
+ border:1.5px solid rgba(46,58,47,0.14)!important;
+ border-radius:26px!important;
+ box-shadow:0 24px 60px rgba(15,23,20,0.38),0 2px 0 rgba(255,255,255,0.8) inset!important;
+ padding:16px 14px 14px!important;
+}
+body:not(.light-mode) .games-modal-panel{
+ background:linear-gradient(180deg,#1B231D 0%,#121813 100%)!important;
+ border-color:rgba(248,246,238,0.12)!important;
+}
+.games-modal-panel > .row:first-child strong{
+ font-size:15.5px!important;font-weight:800!important;letter-spacing:-0.02em;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.rps-score{
+ background:linear-gradient(135deg,#243026 0%,#1B251D 100%)!important;
+ color:#F8F6EE!important;border:1px solid rgba(255,255,255,0.10)!important;
+ border-radius:14px!important;padding:9px 14px!important;
+ font-size:12px!important;font-weight:800!important;letter-spacing:0.04em;
+ box-shadow:0 4px 12px rgba(20,30,22,0.16),inset 0 1px 0 rgba(255,255,255,0.12)!important;
+ margin:4px 0 10px!important;
+}
+.rps-score span{color:#F8F6EE!important}
+
+/* Tactile 3D Arcade Lobby Cards */
+.arcade-card{
+ border-radius:20px!important;border:1px solid rgba(255,255,255,0.16)!important;
+ box-shadow:0 10px 22px rgba(15,23,42,0.22),inset 0 1px 0 rgba(255,255,255,0.24)!important;
+ transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease!important;
+}
+.arcade-card:active{transform:scale(0.95)!important}
+
+/* 🐊 Studio Crocodile Dentist Jaw & Sculpted 3D Ivory Fangs */
+.croc-head{
+ position:relative;padding:12px 12px 14px!important;border-radius:26px!important;
+ background:radial-gradient(ellipse at 50% 0%,#2d8a4e 0%,#1b5e34 55%,#123f23 100%)!important;
+ border:2px solid #0e331c!important;
+ box-shadow:0 14px 28px rgba(18,63,35,0.34),inset 0 2px 0 rgba(255,255,255,0.24)!important;
+}
+.croc-head.chomped{
+ background:radial-gradient(ellipse at 50% 0%,#ef4444 0%,#991b1b 65%,#450a0a 100%)!important;
+ border-color:#fca5a5!important;
+}
+.croc-brow{display:flex;justify-content:space-between;align-items:center;padding:0 28px;margin-bottom:8px}
+.croc-eye-pro{
+ width:34px;height:34px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fef9c3,#eab308 75%,#a16207 100%);
+ border:3px solid #0f3d20;box-shadow:0 4px 10px rgba(0,0,0,0.32),inset 0 2px 3px rgba(255,255,255,0.7);
+ display:flex;align-items:center;justify-content:center;position:relative;
+}
+.croc-pupil{width:10px;height:20px;border-radius:50%;background:#090d0a;position:relative}
+.croc-pupil::after{content:"";position:absolute;top:3px;left:2px;width:4px;height:4px;border-radius:50%;background:#fff}
+.croc-nostrils{display:flex;gap:14px;justify-content:center;margin-bottom:6px}
+.croc-nostrils i{width:8px;height:5px;border-radius:50%;background:#0a2614;display:block;box-shadow:inset 0 1px 2px #000}
+.croc-mouth{
+ background:radial-gradient(ellipse at 50% 50%,#991b1b 0%,#5c0c0c 72%,#330505 100%)!important;
+ border-radius:20px!important;padding:12px 9px!important;
+ border:2.5px solid #2b0606!important;
+ box-shadow:inset 0 8px 18px rgba(0,0,0,0.55)!important;
+ position:relative;
+}
+.croc-tongue{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:68%;height:20px;border-radius:999px;
+ background:linear-gradient(180deg,#f43f5e,#be123c);opacity:0.42;pointer-events:none;
+}
+.croc-tooth{
+ position:relative;z-index:2;height:42px!important;
+ background:linear-gradient(180deg,#ffffff 0%,#f1ede4 78%,#d6cfc2 100%)!important;
+ border:1.5px solid #e2ddd2!important;
+ border-radius:6px 6px 16px 16px!important;
+ box-shadow:0 4px 0 #b8b0a0,0 6px 10px rgba(0,0,0,0.35),inset 0 2px 2px #fff!important;
+ color:#64748b!important;font-size:10px!important;font-weight:800!important;
+}
+.croc-row.bot .croc-tooth{
+ border-radius:16px 16px 6px 6px!important;
+ box-shadow:0 -3px 0 #b8b0a0,0 5px 10px rgba(0,0,0,0.35),inset 0 -2px 2px #fff!important;
+}
+.croc-tooth.pressed{
+ transform:scaleY(0.22)!important;opacity:0.32!important;box-shadow:none!important;
+}
+.croc-tooth.chomp{
+ background:linear-gradient(180deg,#fde047,#ef4444)!important;
+ border-color:#fff!important;box-shadow:0 0 18px rgba(239,68,68,0.85)!important;
+}
+
+/* 💣 Studio Bomb Grid Luxury Vault Tiles */
+.bomb-grid{
+ background:linear-gradient(145deg,#222B24,#161D17);
+ padding:10px;border-radius:20px;gap:8px!important;
+ box-shadow:inset 0 3px 10px rgba(0,0,0,0.45),0 8px 20px rgba(0,0,0,0.18);
+}
+.bomb-cell{
+ height:60px!important;border-radius:14px!important;
+ background:linear-gradient(145deg,#334036,#232D25)!important;
+ border:1px solid rgba(255,255,255,0.12)!important;
+ box-shadow:0 4px 0 #131914,inset 0 1px 0 rgba(255,255,255,0.18)!important;
+ color:#A3B1A6!important;font-size:22px!important;
+}
+.bomb-cell:active:not(:disabled){transform:translateY(3px)!important;box-shadow:0 1px 0 #131914!important}
+.bomb-cell.safe{
+ background:linear-gradient(145deg,#10b981,#047857)!important;
+ border-color:#6ee7b7!important;color:#fff!important;
+ box-shadow:0 0 14px rgba(16,185,129,0.45),inset 0 1px 1px rgba(255,255,255,0.5)!important;
+}
+.bomb-cell.boom{
+ background:linear-gradient(145deg,#ef4444,#991b1b)!important;
+ border-color:#fca5a5!important;
+ box-shadow:0 0 20px rgba(239,68,68,0.75)!important;
+}
+
+/* 🏏 Studio Hand Cricket Turf Pitch Stage & 3D Keys */
+.hc-stage{
+ background:radial-gradient(ellipse at 50% 50%,#1f6f43 0%,#144d2e 75%,#0d3620 100%)!important;
+ border:2px solid #0b2d1a!important;border-radius:20px!important;
+ color:#F8F6EE!important;padding:16px 12px!important;
+ box-shadow:inset 0 3px 12px rgba(0,0,0,0.35),0 8px 18px rgba(13,54,32,0.22)!important;
+}
+.hc-stage small,.hc-stage strong{color:#F8F6EE!important}
+.hc-num-btn{
+ background:linear-gradient(180deg,#ffffff 0%,#ece8dc 100%)!important;
+ border:1.5px solid rgba(46,58,47,0.16)!important;
+ box-shadow:0 4px 0 rgba(46,58,47,0.22),0 6px 10px rgba(0,0,0,0.08)!important;
+ color:#1F2920!important;
+}
+body:not(.light-mode) .hc-num-btn{
+ background:linear-gradient(180deg,#2a352c 0%,#1e2720 100%)!important;
+ color:#F8F6EE!important;box-shadow:0 4px 0 #0e140f!important;
+}
+.hc-num-btn:active:not(:disabled){transform:translateY(3px)!important;box-shadow:0 1px 0 rgba(46,58,47,0.22)!important}
+
+/* 🎯 Find Match, ⭕ Tic-Tac-Toe, 🃏 Memory Flip Studio Tactile Polish */
+.fm-target-box{
+ background:linear-gradient(135deg,#243026,#1B251D)!important;
+ border:1.5px solid #C96F4F!important;border-radius:18px!important;
+ box-shadow:0 8px 18px rgba(20,30,22,0.22)!important;
+}
+.fm-target-ico{background:rgba(255,255,255,0.12)!important;border:1px solid rgba(255,255,255,0.16)}
+.fm-tile,.ttt-cell,.mem-card{
+ border-radius:14px!important;
+ box-shadow:0 4px 0 rgba(46,58,47,0.18),inset 0 1px 0 rgba(255,255,255,0.55)!important;
+ transition:transform .14s ease,box-shadow .14s ease,background .16s ease!important;
+}
+.fm-tile:active,.ttt-cell:active,.mem-card:active{transform:translateY(3px)!important;box-shadow:0 1px 0 rgba(46,58,47,0.18)!important}
+.mem-card:not(.open):not(.matched){
+ background:linear-gradient(145deg,#2E3A2F,#1D261E)!important;
+ color:#D9C9B2!important;border:1px solid rgba(217,201,178,0.25)!important;
+}
+.mem-card.open,.mem-card.matched{
+ background:linear-gradient(180deg,#ffffff,#f4f0e6)!important;
+ border-color:#C96F4F!important;
+}
 </style>
 <script type="text/javascript">
 window.addEventListener("load",function(){setTimeout(function(){
@@ -8951,8 +9106,9 @@ function renderCrocDentistHtml(){
  const botRow=[6,7,8,9,10,11].map(mkTooth).join("");
  return '<div class="rps-score"><span>TEETH LEFT: '+(12-crocState.pressed.size)+'</span><span>'+(crocState.turn==="you"?"🟢 YOUR TURN":"⏳ OPP TURN")+'</span></div>'+
   '<div class="croc-head'+(crocState.over?' chomped':'')+'">'+
-   '<div class="croc-eyes"><span class="croc-eye">'+(crocState.over?'😠':'👀')+'</span><span class="croc-eye">'+(crocState.over?'😠':'👀')+'</span></div>'+
-   '<div class="croc-mouth"><div class="croc-row top">'+topRow+'</div><div class="croc-row bot">'+botRow+'</div></div>'+
+   '<div class="croc-brow"><span class="croc-eye-pro"><span class="croc-pupil"></span></span><span class="croc-eye-pro"><span class="croc-pupil"></span></span></div>'+
+   '<div class="croc-nostrils"><i></i><i></i></div>'+
+   '<div class="croc-mouth"><div class="croc-tongue"></div><div class="croc-row top">'+topRow+'</div><div class="croc-row bot">'+botRow+'</div></div>'+
   '</div>'+
   '<p class="sub" style="text-align:center;margin:4px 0">'+crocState.msg+'</p>'+
   '<div class="row" style="margin-top:6px"><button type="button" class="secondary small" onclick="triggerGameRematch()">New Round</button><button type="button" class="primary small" style="margin:0" onclick="shareCurrentGameScore()">Share Result</button></div>';
