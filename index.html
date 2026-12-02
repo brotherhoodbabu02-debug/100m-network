@@ -2733,6 +2733,39 @@ body.light-mode .game-rules-box{background:#EFECE3;color:#2E3A2F}
 .game-confetti-piece{position:fixed;top:-12px;width:9px;height:14px;border-radius:3px;z-index:100005;pointer-events:none;animation:confettiFall 1.75s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(92vh) rotate(540deg);opacity:0}}
 .chk-cell{min-height:38px!important}
+
+/* === NEW 2P GAMES: HAND CRICKET, CROCODILE DENTIST & BOMB GRID === */
+.arcade-card.c-hc{background:linear-gradient(145deg,#0f766e,#0f172a 85%)}
+.arcade-card.c-croc{background:linear-gradient(145deg,#15803d,#0f172a 85%)}
+.arcade-card.c-bomb{background:linear-gradient(145deg,#b91c1c,#0f172a 85%)}
+
+.hc-stage{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:14px 10px;border-radius:16px;background:var(--elevated,rgba(127,127,127,0.12));border:1px solid var(--line,rgba(46,58,47,0.15));margin:6px 0 10px;text-align:center}
+body.light-mode .hc-stage{background:#EFECE3}
+.hc-hand{font-size:44px;line-height:1.1;display:block}
+.hc-num-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.hc-num-btn{height:54px;border-radius:14px;border:1.5px solid var(--line,rgba(46,58,47,0.18));background:var(--surface);color:var(--text);font-size:18px;font-weight:800;cursor:pointer;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s ease,border-color .15s ease}
+.hc-num-btn:active{transform:scale(0.93);border-color:#C96F4F}
+.hc-num-btn.picked{background:#C96F4F!important;color:#fff!important;border-color:#C96F4F!important}
+
+.croc-head{position:relative;padding:14px 12px;border-radius:22px;background:linear-gradient(180deg,#16a34a 0%,#15803d 55%,#14532d 100%);border:2px solid #166534;box-shadow:0 8px 20px rgba(21,128,61,0.28);margin:6px 0 10px;text-align:center;overflow:hidden;transition:transform .2s ease}
+.croc-head.chomped{background:linear-gradient(180deg,#dc2626 0%,#991b1b 100%);border-color:#ef4444;animation:crocSnap .35s ease}
+@keyframes crocSnap{0%,100%{transform:scale(1)}40%{transform:scale(1.06,0.88)}}
+.croc-eyes{display:flex;justify-content:center;gap:34px;margin-bottom:8px}
+.croc-eye{width:24px;height:24px;border-radius:50%;background:#fef08a;border:2px solid #14532d;display:flex;align-items:center;justify-content:center;font-size:12px}
+.croc-mouth{background:#7f1d1d;border-radius:16px;padding:10px 8px;border:2px solid #450a0a}
+.croc-row{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.croc-row.top{margin-bottom:14px}
+.croc-tooth{height:38px;border-radius:6px 6px 12px 12px;background:#ffffff;border:1.5px solid #cbd5e1;color:#334155;font-size:11px;font-weight:800;cursor:pointer;margin:0;padding:0;transition:transform .16s ease,opacity .16s ease,background .16s ease}
+.croc-row.bot .croc-tooth{border-radius:12px 12px 6px 6px}
+.croc-tooth.pressed{transform:scaleY(0.28);opacity:0.35;background:#94a3b8;cursor:default}
+.croc-tooth.chomp{background:#ef4444!important;border-color:#fff!important;color:#fff!important;transform:scale(1.12)}
+
+.bomb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0}
+.bomb-cell{height:58px;border-radius:14px;border:1.5px solid var(--line,rgba(46,58,47,0.18));background:var(--elevated,rgba(127,127,127,0.14));color:var(--text);font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;margin:0;padding:0;transition:transform .14s ease,background .16s ease}
+body.light-mode .bomb-cell{background:#EFECE3}
+.bomb-cell:active{transform:scale(0.92)}
+.bomb-cell.safe{background:rgba(22,163,74,0.18)!important;border-color:#16a34a!important}
+.bomb-cell.boom{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important;animation:crocSnap .35s ease}
 </style>
 <script type="text/javascript">
 window.addEventListener("load",function(){setTimeout(function(){
@@ -6119,7 +6152,7 @@ function showIncomingCallPopup(callerHandle){
 function acceptIncomingCallPopup(){closeIncomingPopup();go("chats");acceptDirectCall();}
 function declineIncomingCallPopup(){closeIncomingPopup();endDirectCall(false);}
 
-const GAME_NAME_MAP={fmatch:"Find Match",animal:"Guess the Animal",dots:"Dots & Boxes",chk:"Checkers 8×8",ttt:"Tic-Tac-Toe",mem:"Memory Flip",wc:"Word Chain",ludo:"Find Match",snl:"Guess the Animal"};
+const GAME_NAME_MAP={hc:"Hand Cricket",croc:"Crocodile Dentist",bomb:"Bomb Grid",fmatch:"Find Match",dots:"Dots & Boxes",chk:"Checkers 8×8",ttt:"Tic-Tac-Toe",mem:"Memory Flip",wc:"Word Chain"};
 function showIncomingGamePopup(fromUid,fromHandle,gameId){
  closeIncomingPopup();playMatchChime();
  pendingGameInvite={fromUid,fromHandle,gameId};
@@ -6163,7 +6196,9 @@ function startRealMpGame(gameId,peerUid,peerName,role,roundNum){
  // Reset selected game cleanly for real 2-player session (role 1 = You go first, role 2 = Opp goes first)
  if(gameId==="ttt"){tttBoard=Array(9).fill("");tttOver=false;tttWinLine=[];tttTurn=(role===1?"you":"opp");}
  else if(gameId==="fmatch"){fmReset(seed);}
- else if(gameId==="animal"){aniReset(seed);}
+ else if(gameId==="hc"){hcReset(role);}
+ else if(gameId==="croc"){crocReset(seed,role);}
+ else if(gameId==="bomb"){bombReset(seed,role);}
  else if(gameId==="dots"){dotsReset();dotsState.turn=(role===1?1:2);dotsState.msg=(role===1?"Your turn (Blue) — tap any line!":"Waiting for "+liveMp.peerName+"…");}
  else if(gameId==="mem"){
   memReset();
@@ -6238,6 +6273,17 @@ function handleIncomingMpMove(parts){
    else tttTurn="you";
    renderMiniGamesPanel();
   }
+ }else if(gId==="hc"){
+  const n=Number(parts[2]);
+  hcState.oppPick=n;
+  if(hcState.myPick>0)hcResolveBall();
+  else{hcState.msg="⚡ "+liveMp.peerName+" locked their number — pick 1–6!";renderMiniGamesPanel();}
+ }else if(gId==="croc"){
+  const idx=Number(parts[2]);
+  crocApplyPress(idx,"opp");
+ }else if(gId==="bomb"){
+  const idx=Number(parts[2]);
+  bombApplyTap(idx,"opp");
  }else if(gId==="fmatch"){
   const rIdx=Number(parts[2]),ok=Number(parts[3]);
   if(ok===1&&!fmState.over){
@@ -7254,11 +7300,13 @@ const closeSvgIcon='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" 
 function renderMiniGamesPanel(){
  const panel=document.getElementById("miniGamesPanel");if(!panel)return;
  const partnerLabel=miniGameContext==="signal"?(signalPartnerHandle||"Match"):(document.getElementById("activeChatTitle")?.textContent.replace("Chat with ","").replace(" (Preview)","")||"Partner");
- const gameTitles={ttt:"Tic-Tac-Toe",fmatch:"🎯 Find Match",animal:"🐾 Guess the Animal",dots:"Dots & Boxes 8×8",mem:"Memory Flip",wc:"Word Chain",chk:"Checkers 8×8"};
+ const gameTitles={hc:"🏏 Hand Cricket",croc:"🐊 Crocodile Dentist",bomb:"💣 Bomb Grid",fmatch:"🎯 Find Match",dots:"Dots & Boxes 8×8",chk:"Checkers 8×8",ttt:"Tic-Tac-Toe",mem:"Memory Flip",wc:"Word Chain"};
  if(miniGameTab==="lobby"){
   const cards=[
    {id:"fmatch",cls:"c-ludo",title:"Find Match",tag:"SPEED DUEL",art:'<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="12" fill="#1e293b"/><circle cx="22" cy="24" r="10" fill="#38bdf8"/><circle cx="42" cy="40" r="10" fill="#f59e0b"/><text x="22" y="29" text-anchor="middle" font-size="13">🎯</text><text x="42" y="45" text-anchor="middle" font-size="13">⚡</text><path d="M28 30 L36 34" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>'},
-   {id:"animal",cls:"c-snl",title:"Guess the Animal",tag:"GUESS WHO 2P",art:'<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="12" fill="#dcfce7"/><circle cx="32" cy="32" r="20" fill="#166534"/><text x="32" y="40" text-anchor="middle" font-size="24">🦁</text></svg>'},
+   {id:"hc",cls:"c-hc",title:"Hand Cricket",tag:"1–6 CLASH",art:'<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="12" fill="#0f766e"/><text x="32" y="42" text-anchor="middle" font-size="30">🏏</text></svg>'},
+   {id:"croc",cls:"c-croc",title:"Croc Dentist",tag:"CHOMP DUEL",art:'<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="12" fill="#15803d"/><text x="32" y="42" text-anchor="middle" font-size="30">🐊</text></svg>'},
+   {id:"bomb",cls:"c-bomb",title:"Bomb Grid",tag:"4×4 MINES",art:'<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="12" fill="#b91c1c"/><text x="32" y="42" text-anchor="middle" font-size="30">💣</text></svg>'},
    {id:"dots",cls:"c-dots",title:"Dots & Boxes",tag:"8×8 DOTS",art:'<svg viewBox="0 0 64 64"><rect x="14" y="14" width="18" height="18" rx="4" fill="rgba(56,189,248,0.45)"/><rect x="32" y="32" width="18" height="18" rx="4" fill="rgba(248,113,113,0.45)"/><line x1="14" y1="14" x2="50" y2="14" stroke="#38bdf8" stroke-width="4"/><line x1="14" y1="32" x2="50" y2="32" stroke="#f87171" stroke-width="4"/><line x1="14" y1="14" x2="14" y2="50" stroke="#38bdf8" stroke-width="4"/><line x1="32" y1="14" x2="32" y2="50" stroke="#38bdf8" stroke-width="4"/><circle cx="14" cy="14" r="4" fill="#fff"/><circle cx="32" cy="14" r="4" fill="#fff"/><circle cx="50" cy="14" r="4" fill="#fff"/><circle cx="14" cy="32" r="4" fill="#fff"/><circle cx="32" cy="32" r="4" fill="#fff"/><circle cx="50" cy="32" r="4" fill="#fff"/><circle cx="14" cy="50" r="4" fill="#fff"/><circle cx="32" cy="50" r="4" fill="#fff"/><circle cx="50" cy="50" r="4" fill="#fff"/></svg>'},
    {id:"chk",cls:"c-chk",title:"Checkers",tag:"8×8 CLASSIC",art:'<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="10" fill="#1e293b"/><rect x="6" y="6" width="26" height="26" fill="#334155"/><rect x="32" y="32" width="26" height="26" fill="#334155"/><circle cx="19" cy="19" r="9" fill="#ef4444" stroke="#fff" stroke-width="2"/><circle cx="45" cy="45" r="9" fill="#2563eb" stroke="#fff" stroke-width="2"/><circle cx="45" cy="19" r="9" fill="#ef4444" stroke="#fff" stroke-width="2"/></svg>'},
    {id:"ttt",cls:"c-ttt",title:"Tic-Tac-Toe",tag:"QUICK DUEL",art:'<svg viewBox="0 0 64 64"><line x1="24" y1="10" x2="24" y2="54" stroke="rgba(255,255,255,0.4)" stroke-width="3"/><line x1="40" y1="10" x2="40" y2="54" stroke="rgba(255,255,255,0.4)" stroke-width="3"/><line x1="10" y1="24" x2="54" y2="24" stroke="rgba(255,255,255,0.4)" stroke-width="3"/><line x1="10" y1="40" x2="54" y2="40" stroke="rgba(255,255,255,0.4)" stroke-width="3"/><path d="M12 12 L20 20 M20 12 L12 20" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="5.5" fill="none" stroke="#34d399" stroke-width="4"/><path d="M44 44 L52 52 M52 44 L44 52" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/></svg>'},
@@ -7319,8 +7367,12 @@ function renderMiniGamesPanel(){
    '<div class="fm-target-box" aria-label="Target symbols">'+topHtml+'</div>'+
    '<div class="fm-grid">'+gridHtml+'</div>'+
    '<div class="row" style="margin-top:8px"><button type="button" class="secondary small" onclick="triggerGameRematch()">New Match</button><button type="button" class="primary small" style="margin:0" onclick="shareCurrentGameScore()">Share Score</button></div>';
- }else if(miniGameTab==="animal"){
-  bodyHtml=renderGuessWhoAnimalHtml();
+ }else if(miniGameTab==="hc"){
+  bodyHtml=renderHandCricketHtml();
+ }else if(miniGameTab==="croc"){
+  bodyHtml=renderCrocDentistHtml();
+ }else if(miniGameTab==="bomb"){
+  bodyHtml=renderBombGridHtml();
  }else if(miniGameTab==="ludo"){
   const trackMap={};
   ludoState.you.forEach((p,i)=>{
@@ -7837,9 +7889,14 @@ function getActiveGameOverState(){
  if(miniGameTab==="fmatch"&&fmState.over){
   return {over:true,title:fmState.sYou>fmState.sOpp?"🎉 You Won Find Match!":(fmState.sOpp>fmState.sYou?"😅 Opponent Won Find Match!":"🤝 It's a Draw!"),sub:"Score: You "+fmState.sYou+" – "+fmState.sOpp+" Opp"};
  }
- if(miniGameTab==="animal"&&aniState.over){
-  const oppA=GW_ANIMALS[aniState.oppSecret];
-  return {over:true,title:aniState.winner==="you"?"🎉 You Guessed It & Won!":"😅 Opponent Guessed Your Animal!",sub:"Opponent's secret animal was "+(oppA?(oppA.emoji+" "+oppA.name):"hidden")+"."};
+ if(miniGameTab==="hc"&&hcState.over){
+  return {over:true,title:hcState.winner==="you"?"🎉 You Won Hand Cricket!":(hcState.winner==="opp"?"😅 Opponent Won Hand Cricket!":"🤝 Match Tied!"),sub:"Final Score: You "+hcState.youScore+" – "+hcState.oppScore+" Opp"};
+ }
+ if(miniGameTab==="croc"&&crocState.over){
+  return {over:true,title:crocState.winner==="you"?"🎉 You Survived & Won!":"🐊 CHOMP! You Hit the Sore Tooth!",sub:crocState.msg};
+ }
+ if(miniGameTab==="bomb"&&bombState.over){
+  return {over:true,title:bombState.winner==="you"?"🎉 Opponent Hit a Bomb — You Win!":"💥 BOOM! You Hit a Hidden Bomb!",sub:"Diamonds collected: You "+bombState.sYou+" – "+bombState.sOpp+" Opp"};
  }
  if(miniGameTab==="ludo"&&ludoState.over){
   return {over:true,title:ludoState.winner==="You"?"🎉 You Won Ludo!":"😅 "+(ludoState.winner||"Opponent")+" Won Ludo!",sub:"Great match! Play a rematch or try another game."};
@@ -7888,7 +7945,9 @@ function triggerGameRematch(){
  }
  if(gId==="ttt")tttReset();
  else if(gId==="fmatch")fmReset();
- else if(gId==="animal")aniReset();
+ else if(gId==="hc")hcReset(1);
+ else if(gId==="croc")crocReset();
+ else if(gId==="bomb")bombReset();
  else if(gId==="ludo")ludoReset();
  else if(gId==="snl")snlReset();
  else if(gId==="dots")dotsReset();
@@ -8715,7 +8774,9 @@ window.addEventListener("popstate",()=>{
 let gameSoundMuted=false,showGameRules=false,lastConfettiKey="";
 const GAME_RULES_TEXT={
  fmatch:"🎯 Find Match: Spot the 1 icon that appears in BOTH the top bar and the 3×3 grid. First to tap scores! First to 5 points (or best of 7) wins.",
- animal:"🐾 Guess the Animal: Pick 1 secret animal and tap CONFIRM. Ask trait questions, flip non-matching animals, then tap PASS. Narrow down to 1 animal to unlock GUESS & win!",
+ hc:"🏏 Hand Cricket: Pick 1–6 secretly! Same number = OUT 💀. Different number = Batter scores runs. Outscore your opponent across 2 innings to win!",
+ croc:"🐊 Crocodile Dentist: 12 teeth, 1 secret sore tooth. Take turns pressing teeth — press the bad tooth and CHOMP! 🐊💥 you lose!",
+ bomb:"💣 Bomb Grid: 16 tiles hide 3 bombs and 13 diamonds. Take turns tapping tiles — hit a hidden bomb 💥 and your opponent wins instantly!",
  dots:"✏️ Dots & Boxes: Tap any line between dots. Complete the 4th side of a square to claim it and earn a bonus turn. Most boxes wins!",
  chk:"⚫ Checkers 8×8: Tap your blue piece to move diagonally forward. Jump over red pieces to capture them. Reach the top row to crown a King!",
  ttt:"⭕ Tic-Tac-Toe: Take turns placing X and O. First player to line up 3 in a row, column, or diagonal wins!",
@@ -8748,6 +8809,210 @@ function spawnGameConfetti(){
   document.body.appendChild(el);
   setTimeout(()=>el.remove(),2300);
  }
+}
+
+// ---------- 3 NEW 2P GAMES: 🏏 HAND CRICKET, 🐊 CROCODILE DENTIST & 💣 BOMB GRID ----------
+const HC_HANDS=["","☝️","✌️","🤟","🖖","🖐️","🤙"];
+let hcState={inning:1,batting:"you",youScore:0,oppScore:0,target:0,myPick:0,oppPick:0,lastYou:0,lastOpp:0,over:false,winner:"",msg:"Inning 1 · You are BATTING! Tap 1–6 to score runs."};
+
+function hcReset(role){
+ const batFirst=(role===2)?"opp":"you";
+ hcState={inning:1,batting:batFirst,youScore:0,oppScore:0,target:0,myPick:0,oppPick:0,lastYou:0,lastOpp:0,over:false,winner:"",msg:"Inning 1 · "+(batFirst==="you"?"You are BATTING! Tap 1–6.":"You are BOWLING! Tap 1–6 to get them OUT.")};
+}
+function hcPick(n){
+ if(hcState.over||hcState.myPick>0)return;
+ hapticTap(14);
+ hcState.myPick=n;
+ if(isRealMp()){
+  sendMpMove("hc",String(n));
+  if(hcState.oppPick>0){hcResolveBall();return;}
+  hcState.msg="Locked "+n+" "+HC_HANDS[n]+" — waiting for "+liveMp.peerName+"…";
+  renderMiniGamesPanel();
+ }else{
+  hcState.oppPick=1+Math.floor(Math.random()*6);
+  hcResolveBall();
+ }
+}
+function hcResolveBall(){
+ const y=hcState.myPick,o=hcState.oppPick;
+ hcState.lastYou=y;hcState.lastOpp=o;hcState.myPick=0;hcState.oppPick=0;
+ if(y===o){
+  playCaptureZap();hapticTap([30,40,30]);
+  if(hcState.inning===1){
+   hcState.inning=2;
+   if(hcState.batting==="you"){
+    hcState.batting="opp";hcState.target=hcState.youScore+1;
+    hcState.msg="💀 OUT on "+y+"! Now BOWL — defend "+hcState.target+" runs!";
+   }else{
+    hcState.batting="you";hcState.target=hcState.oppScore+1;
+    hcState.msg="🔥 BOWLED OUT on "+y+"! Now BAT — chase "+hcState.target+" runs!";
+   }
+  }else{
+   hcState.over=true;
+   if(hcState.youScore>hcState.oppScore){hcState.winner="you";recordSeriesWin("you");playMatchChime();hcState.msg="🎉 OUT! You won by "+(hcState.youScore-hcState.oppScore)+" runs!";}
+   else if(hcState.oppScore>hcState.youScore){hcState.winner="opp";recordSeriesWin("opp");hcState.msg="😅 OUT! Opponent won by "+(hcState.oppScore-hcState.youScore)+" runs!";}
+   else{hcState.winner="draw";hcState.msg="🤝 OUT! Match Tied at "+hcState.youScore+"!";}
+  }
+ }else{
+  playHopPop(y);
+  if(hcState.batting==="you"){
+   hcState.youScore+=y;
+   if(hcState.inning===2&&hcState.youScore>=hcState.target){
+    hcState.over=true;hcState.winner="you";recordSeriesWin("you");playMatchChime();
+    hcState.msg="🎉 CHASED IT! You hit "+y+" and won!";
+   }else{
+    hcState.msg="🏏 +"+y+" runs! (Opp bowled "+o+")"+(hcState.inning===2?" · Need "+(hcState.target-hcState.youScore):"");
+   }
+  }else{
+   hcState.oppScore+=o;
+   if(hcState.inning===2&&hcState.oppScore>=hcState.target){
+    hcState.over=true;hcState.winner="opp";recordSeriesWin("opp");
+    hcState.msg="😅 Opponent hit "+o+" and chased your target!";
+   }else{
+    hcState.msg="⚾ Opp scored "+o+" (You bowled "+y+")"+(hcState.inning===2?" · Defending "+(hcState.target-hcState.oppScore):"");
+   }
+  }
+ }
+ renderMiniGamesPanel();
+}
+function renderHandCricketHtml(){
+ const roleBadge=hcState.batting==="you"?"🏏 YOU BAT":"⚾ YOU BOWL";
+ const nums=[1,2,3,4,5,6].map(n=>'<button type="button" class="hc-num-btn'+(hcState.myPick===n?' picked':'')+'" onclick="hcPick('+n+')" '+(hcState.over||hcState.myPick>0?'disabled':'')+'>'+HC_HANDS[n]+' <span>'+n+'</span></button>').join("");
+ return '<div class="rps-score"><span>YOU: '+hcState.youScore+'</span><span>'+roleBadge+'</span><span>OPP: '+hcState.oppScore+'</span></div>'+
+  '<div class="hc-stage">'+
+   '<div><small class="comment-note" style="margin:0">YOU</small><span class="hc-hand">'+(hcState.lastYou?HC_HANDS[hcState.lastYou]:'🤜')+'</span><strong>'+(hcState.lastYou||'—')+'</strong></div>'+
+   '<span style="font-weight:900;font-size:13px;color:#C96F4F">VS</span>'+
+   '<div><small class="comment-note" style="margin:0">OPP</small><span class="hc-hand">'+(hcState.lastOpp?HC_HANDS[hcState.lastOpp]:'🤛')+'</span><strong>'+(hcState.lastOpp||'—')+'</strong></div>'+
+  '</div>'+
+  '<p class="sub" style="text-align:center;margin:2px 0 6px">'+hcState.msg+'</p>'+
+  '<div class="hc-num-grid">'+nums+'</div>'+
+  '<div class="row" style="margin-top:6px"><button type="button" class="secondary small" onclick="triggerGameRematch()">New Match</button><button type="button" class="primary small" style="margin:0" onclick="shareCurrentGameScore()">Share Score</button></div>';
+}
+
+// 2. CROCODILE DENTIST (12 Teeth, 1 Secret Sore Tooth)
+let crocState={badTooth:0,pressed:new Set(),turn:"you",over:false,winner:"",chompedIdx:-1,msg:"Your turn — press any tooth carefully! 🐊"};
+function crocReset(seedVal,role){
+ const s=Number(seedVal)||(Date.now()&0xfffff);
+ const bad=Math.abs(fmNextRand(s))%12;
+ const first=(role===2)?"opp":"you";
+ crocState={badTooth:bad,pressed:new Set(),turn:first,over:false,winner:"",chompedIdx:-1,msg:(first==="you")?"Your turn — press any tooth carefully! 🐊":"Waiting for "+(liveMp.peerName||"Opponent")+" to press a tooth…"};
+}
+function crocTap(idx){
+ if(crocState.over||crocState.turn!=="you"||crocState.pressed.has(idx))return;
+ hapticTap(14);
+ if(isRealMp())sendMpMove("croc",String(idx));
+ crocApplyPress(idx,"you");
+}
+function crocApplyPress(idx,who){
+ if(crocState.over||crocState.pressed.has(idx))return;
+ crocState.pressed.add(idx);
+ if(idx===crocState.badTooth){
+  crocState.over=true;crocState.chompedIdx=idx;
+  hapticTap([40,50,60]);
+  if(who==="you"){
+   playCaptureZap();crocState.winner="opp";recordSeriesWin("opp");
+   crocState.msg="🐊 CHOMP! Tooth #"+(idx+1)+" was the sore tooth — Opponent wins!";
+  }else{
+   playMatchChime();crocState.winner="you";recordSeriesWin("you");
+   crocState.msg="🎉 CHOMP! Opponent pressed the sore tooth — YOU WIN!";
+  }
+  renderMiniGamesPanel();return;
+ }
+ playHopPop(crocState.pressed.size);
+ if(who==="you"){
+  crocState.turn="opp";
+  crocState.msg=isRealMp()?("😌 Safe! Waiting for "+liveMp.peerName+"…"):"😌 Safe! Bot is picking a tooth…";
+  renderMiniGamesPanel();
+  if(!isRealMp())setTimeout(crocBotTurn,750);
+ }else{
+  crocState.turn="you";
+  crocState.msg="😌 Opponent survived tooth #"+(idx+1)+" — YOUR TURN!";
+  renderMiniGamesPanel();
+ }
+}
+function crocBotTurn(){
+ if(crocState.over||isRealMp())return;
+ const avail=[];for(let i=0;i<12;i++){if(!crocState.pressed.has(i))avail.push(i);}
+ if(!avail.length)return;
+ const pick=avail[Math.floor(Math.random()*avail.length)];
+ crocApplyPress(pick,"opp");
+}
+function renderCrocDentistHtml(){
+ const mkTooth=i=>{
+  const isChomp=(crocState.chompedIdx===i),isPr=crocState.pressed.has(i);
+  return '<button type="button" class="croc-tooth'+(isChomp?' chomp':(isPr?' pressed':''))+'" onclick="crocTap('+i+')" '+(isPr||crocState.over||crocState.turn!=="you"?'disabled':'')+'>'+(isChomp?'💥':(i+1))+'</button>';
+ };
+ const topRow=[0,1,2,3,4,5].map(mkTooth).join("");
+ const botRow=[6,7,8,9,10,11].map(mkTooth).join("");
+ return '<div class="rps-score"><span>TEETH LEFT: '+(12-crocState.pressed.size)+'</span><span>'+(crocState.turn==="you"?"🟢 YOUR TURN":"⏳ OPP TURN")+'</span></div>'+
+  '<div class="croc-head'+(crocState.over?' chomped':'')+'">'+
+   '<div class="croc-eyes"><span class="croc-eye">'+(crocState.over?'😠':'👀')+'</span><span class="croc-eye">'+(crocState.over?'😠':'👀')+'</span></div>'+
+   '<div class="croc-mouth"><div class="croc-row top">'+topRow+'</div><div class="croc-row bot">'+botRow+'</div></div>'+
+  '</div>'+
+  '<p class="sub" style="text-align:center;margin:4px 0">'+crocState.msg+'</p>'+
+  '<div class="row" style="margin-top:6px"><button type="button" class="secondary small" onclick="triggerGameRematch()">New Round</button><button type="button" class="primary small" style="margin:0" onclick="shareCurrentGameScore()">Share Result</button></div>';
+}
+
+// 3. BOMB GRID (4×4 Tiles, 3 Hidden Bombs, 13 Diamonds)
+let bombState={bombs:new Set(),opened:new Set(),turn:"you",sYou:0,sOpp:0,boomIdx:-1,over:false,winner:"",msg:"Your turn — tap any tile to find a 💎 (avoid 3 bombs!)"};
+function bombReset(seedVal,role){
+ let s=Number(seedVal)||(Date.now()&0xfffff);
+ const arr=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+ for(let i=arr.length-1;i>0;i--){s=fmNextRand(s);const j=s%(i+1);[arr[i],arr[j]]=[arr[j],arr[i]];}
+ const first=(role===2)?"opp":"you";
+ bombState={bombs:new Set(arr.slice(0,3)),opened:new Set(),turn:first,sYou:0,sOpp:0,boomIdx:-1,over:false,winner:"",msg:(first==="you")?"Your turn — tap any tile to find a 💎 (3 hidden bombs!)":"Waiting for "+(liveMp.peerName||"Opponent")+"…"};
+}
+function bombTap(idx){
+ if(bombState.over||bombState.turn!=="you"||bombState.opened.has(idx))return;
+ hapticTap(14);
+ if(isRealMp())sendMpMove("bomb",String(idx));
+ bombApplyTap(idx,"you");
+}
+function bombApplyTap(idx,who){
+ if(bombState.over||bombState.opened.has(idx))return;
+ bombState.opened.add(idx);
+ if(bombState.bombs.has(idx)){
+  bombState.over=true;bombState.boomIdx=idx;hapticTap([40,50,60]);
+  if(who==="you"){
+   playCaptureZap();bombState.winner="opp";recordSeriesWin("opp");
+   bombState.msg="💥 BOOM! You hit a hidden bomb — Opponent wins!";
+  }else{
+   playMatchChime();bombState.winner="you";recordSeriesWin("you");
+   bombState.msg="🎉 Opponent hit a hidden bomb — YOU WIN!";
+  }
+  renderMiniGamesPanel();return;
+ }
+ playHopPop(bombState.opened.size);
+ if(who==="you"){
+  bombState.sYou++;bombState.turn="opp";
+  bombState.msg=isRealMp()?("💎 Safe diamond! Waiting for "+liveMp.peerName+"…"):"💎 Safe diamond! Bot's turn…";
+  renderMiniGamesPanel();
+  if(!isRealMp())setTimeout(bombBotTurn,750);
+ }else{
+  bombState.sOpp++;bombState.turn="you";
+  bombState.msg="💎 Opponent found a diamond — YOUR TURN!";
+  renderMiniGamesPanel();
+ }
+}
+function bombBotTurn(){
+ if(bombState.over||isRealMp())return;
+ const avail=[];for(let i=0;i<16;i++){if(!bombState.opened.has(i))avail.push(i);}
+ if(!avail.length)return;
+ bombApplyTap(avail[Math.floor(Math.random()*avail.length)],"opp");
+}
+function renderBombGridHtml(){
+ const cells=[];
+ for(let i=0;i<16;i++){
+  const isOpen=bombState.opened.has(i),isBomb=bombState.bombs.has(i);
+  const showBomb=(bombState.over&&isBomb);
+  const cls="bomb-cell"+(bombState.boomIdx===i?" boom":(isOpen&&!isBomb?" safe":""));
+  const txt=showBomb?"💣":(isOpen?"💎":"?");
+  cells.push('<button type="button" class="'+cls+'" onclick="bombTap('+i+')" '+(isOpen||bombState.over||bombState.turn!=="you"?'disabled':'')+'>'+txt+'</button>');
+ }
+ return '<div class="rps-score"><span>💎 YOU: '+bombState.sYou+'</span><span>💣 3 BOMBS</span><span>💎 OPP: '+bombState.sOpp+'</span></div>'+
+  '<p class="sub" style="text-align:center;margin:4px 0">'+bombState.msg+'</p>'+
+  '<div class="bomb-grid">'+cells.join("")+'</div>'+
+  '<div class="row" style="margin-top:6px"><button type="button" class="secondary small" onclick="triggerGameRematch()">New Grid</button><button type="button" class="primary small" style="margin:0" onclick="shareCurrentGameScore()">Share Result</button></div>';
 }
 </script>
 <div id="privacyCurtain" class="hidden" onclick="togglePrivacyCurtain(false)" role="dialog" aria-label="Privacy Screen">
