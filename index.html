@@ -2722,6 +2722,17 @@ body:not(.light-mode) .chat-msg{
  flex-shrink:0!important;
 }
 .wa-send-fab:active,#globalSendButton:active{transform:scale(0.92)}
+
+/* === ARCADE POLISH: CONFETTI, 3D CARD FLIP, RULES BOX & MOBILE HITBOXES === */
+.gw-card{transition:transform .28s cubic-bezier(.22,1,.36,1),background .22s ease,border-color .18s ease!important;transform-style:preserve-3d}
+.gw-card.elim{transform:rotateY(180deg) scale(0.96)!important}
+.game-rules-box{margin:0 0 8px;padding:9px 12px;border-radius:12px;background:var(--elevated,rgba(127,127,127,0.12));border:1px solid var(--line,rgba(46,58,47,0.16));font-size:12px;line-height:1.45;color:var(--text)}
+body.light-mode .game-rules-box{background:#EFECE3;color:#2E3A2F}
+.game-hdr-tools{display:flex;align-items:center;gap:5px}
+.game-ico-btn{width:30px;height:30px;border-radius:10px;border:1px solid var(--line,rgba(46,58,47,0.18));background:var(--elevated,rgba(127,127,127,0.12));color:var(--text);font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin:0}
+.game-confetti-piece{position:fixed;top:-12px;width:9px;height:14px;border-radius:3px;z-index:100005;pointer-events:none;animation:confettiFall 1.75s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(92vh) rotate(540deg);opacity:0}}
+.chk-cell{min-height:38px!important}
 </style>
 <script type="text/javascript">
 window.addEventListener("load",function(){setTimeout(function(){
@@ -6591,6 +6602,7 @@ function playDiceRattle(){
  }catch(e){}
 }
 function playHopPop(stepIdx){
+ if(typeof gameSoundMuted!=="undefined"&&gameSoundMuted)return;
  try{
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   const ctx=walkieAudioCtx||new AC();walkieAudioCtx=ctx;
@@ -7475,8 +7487,12 @@ function renderMiniGamesPanel(){
  panel.innerHTML='<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">'+
    '<button type="button" class="secondary small fit" onclick="switchMiniGameTab(\'lobby\')">← Games</button>'+
    '<strong style="font-size:15px;text-align:center">'+(gameTitles[miniGameTab]||"100m Arcade")+'</strong>'+
-   '<button type="button" class="modal-close-x fit" onclick="closeMiniGames()" aria-label="Close games"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'+
-  '</div>'+renderSeriesBarHtml()+renderGameOverCardHtml()+bodyHtml+
+   '<div class="game-hdr-tools">'+
+    '<button type="button" class="game-ico-btn" onclick="toggleGameSoundMute()" title="Toggle game sound" aria-label="Toggle sound">'+(gameSoundMuted?'🔇':'🔊')+'</button>'+
+    '<button type="button" class="game-ico-btn" onclick="toggleGameRulesBox()" title="How to play" aria-label="How to play">?</button>'+
+    '<button type="button" class="modal-close-x fit" onclick="closeMiniGames()" aria-label="Close games"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'+
+   '</div>'+
+  '</div>'+renderGameRulesBoxHtml()+renderSeriesBarHtml()+renderGameOverCardHtml()+bodyHtml+
    '<div id="inGameBanterToast"></div>'+
    '<div class="banter-bar" aria-label="Quick game reactions">'+
     '<button type="button" class="banter-chip" onclick="sendGameBanter(\'😂 Lucky Roll!\')">😂 Lucky Roll!</button>'+
@@ -7847,7 +7863,9 @@ function getActiveGameOverState(){
 }
 function renderGameOverCardHtml(){
  const st=getActiveGameOverState();
- if(!st.over)return "";
+ if(!st.over){lastConfettiKey="";return "";}
+ const cKey=miniGameTab+"_"+st.title;
+ if(st.title&&st.title.includes("🎉")&&lastConfettiKey!==cKey){lastConfettiKey=cKey;setTimeout(spawnGameConfetti,60);}
  return '<div class="game-over-card">'+
   '<h4>'+st.title+'</h4>'+
   '<p>'+String(st.sub||"").replace(/</g,"&lt;")+'</p>'+
@@ -8692,6 +8710,45 @@ window.addEventListener("popstate",()=>{
   window.__navFromPop=false;
  }
 });
+
+// ---------- ARCADE POLISH: SOUND MUTE, HOW-TO-PLAY RULES & VICTORY CONFETTI ----------
+let gameSoundMuted=false,showGameRules=false,lastConfettiKey="";
+const GAME_RULES_TEXT={
+ fmatch:"🎯 Find Match: Spot the 1 icon that appears in BOTH the top bar and the 3×3 grid. First to tap scores! First to 5 points (or best of 7) wins.",
+ animal:"🐾 Guess the Animal: Pick 1 secret animal and tap CONFIRM. Ask trait questions, flip non-matching animals, then tap PASS. Narrow down to 1 animal to unlock GUESS & win!",
+ dots:"✏️ Dots & Boxes: Tap any line between dots. Complete the 4th side of a square to claim it and earn a bonus turn. Most boxes wins!",
+ chk:"⚫ Checkers 8×8: Tap your blue piece to move diagonally forward. Jump over red pieces to capture them. Reach the top row to crown a King!",
+ ttt:"⭕ Tic-Tac-Toe: Take turns placing X and O. First player to line up 3 in a row, column, or diagonal wins!",
+ mem:"🃏 Memory Flip: Flip 2 cards per turn to find matching pairs. Matching a pair gives you another turn. Most pairs wins!",
+ wc:"🔤 Word Chain: Type a valid English word starting with the LAST letter of the previous word before the 15-second timer runs out!"
+};
+function toggleGameSoundMute(){
+ gameSoundMuted=!gameSoundMuted;
+ showLiveFloatToast(gameSoundMuted?"🔇 Game sounds muted":"🔊 Game sounds ON");
+ renderMiniGamesPanel();
+}
+function toggleGameRulesBox(){
+ showGameRules=!showGameRules;
+ renderMiniGamesPanel();
+}
+function renderGameRulesBoxHtml(){
+ if(!showGameRules)return "";
+ const txt=GAME_RULES_TEXT[miniGameTab]||"Have fun playing 2P Arcade!";
+ return '<div class="game-rules-box">'+txt+'</div>';
+}
+function spawnGameConfetti(){
+ const colors=["#C96F4F","#16a34a","#eab308","#38bdf8","#f472b6","#ffffff"];
+ for(let i=0;i<28;i++){
+  const el=document.createElement("div");
+  el.className="game-confetti-piece";
+  el.style.left=(Math.random()*96+2)+"vw";
+  el.style.background=colors[i%colors.length];
+  el.style.animationDelay=(Math.random()*0.35)+"s";
+  el.style.animationDuration=(1.35+Math.random()*0.7)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),2300);
+ }
+}
 </script>
 <div id="privacyCurtain" class="hidden" onclick="togglePrivacyCurtain(false)" role="dialog" aria-label="Privacy Screen">
  <div class="privacy-curtain-card">
