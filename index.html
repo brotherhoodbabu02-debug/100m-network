@@ -7294,6 +7294,10 @@ function switchMiniGameTab(tab){
  stopAllGameTimers();
  miniGameTab=tab;
  if(tab==="wc"){wcReset();return;}
+ if(tab==="bomb"&&!isRealMp())bombReset();
+ if(tab==="croc"&&!isRealMp())crocReset();
+ if(tab==="hc"&&!isRealMp())hcReset(1);
+ if(tab==="fmatch"&&!isRealMp())fmReset();
  renderMiniGamesPanel();
 }
 const closeSvgIcon='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
@@ -8890,7 +8894,7 @@ function renderHandCricketHtml(){
 }
 
 // 2. CROCODILE DENTIST (12 Teeth, 1 Secret Sore Tooth)
-let crocState={badTooth:0,pressed:new Set(),turn:"you",over:false,winner:"",chompedIdx:-1,msg:"Your turn — press any tooth carefully! 🐊"};
+let crocState={badTooth:-1,pressed:new Set(),turn:"you",over:false,winner:"",chompedIdx:-1,msg:"Your turn — press any tooth carefully! 🐊"};
 function crocReset(seedVal,role){
  const s=Number(seedVal)||(Date.now()&0xfffff);
  const bad=Math.abs(fmNextRand(s))%12;
@@ -8938,6 +8942,7 @@ function crocBotTurn(){
  crocApplyPress(pick,"opp");
 }
 function renderCrocDentistHtml(){
+ if(crocState.badTooth<0)crocReset();
  const mkTooth=i=>{
   const isChomp=(crocState.chompedIdx===i),isPr=crocState.pressed.has(i);
   return '<button type="button" class="croc-tooth'+(isChomp?' chomp':(isPr?' pressed':''))+'" onclick="crocTap('+i+')" '+(isPr||crocState.over||crocState.turn!=="you"?'disabled':'')+'>'+(isChomp?'💥':(i+1))+'</button>';
@@ -9001,6 +9006,7 @@ function bombBotTurn(){
  bombApplyTap(avail[Math.floor(Math.random()*avail.length)],"opp");
 }
 function renderBombGridHtml(){
+ if(!bombState.bombs||bombState.bombs.size<3)bombReset();
  const cells=[];
  for(let i=0;i<16;i++){
   const isOpen=bombState.opened.has(i),isBomb=bombState.bombs.has(i);
